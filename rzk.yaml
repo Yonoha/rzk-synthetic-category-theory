@@ -1,0 +1,4 @@
+include:
+  - dependencies/sHoTT/src/hott/**/*.rzk.md
+  - dependencies/sHoTT/src/simplicial-hott/**/*.rzk.md
+  - src/**/*.rzk.md

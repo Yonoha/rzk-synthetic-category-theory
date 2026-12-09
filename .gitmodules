@@ -1,0 +1,3 @@
+[submodule "dependencies/sHoTT"]
+	path = dependencies/sHoTT
+	url = https://github.com/rzk-lang/sHoTT.git
