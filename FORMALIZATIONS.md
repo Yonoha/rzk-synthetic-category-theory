@@ -114,3 +114,17 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Transitions of relative slices and coslices](src/categories/33-relative-comma-transitions.rzk.md)
   constructs the transition arrows and verifies identity, composition and
   compatibility with changing the source.
+- [Quillen B under a right or left fibration](src/categories/35-quillen-b-base-change.rzk.md)
+  identifies the comparison on relative comma types and derives the
+  corresponding homotopy cartesian square of discrete reflections.
+
+## Descent and marked localization
+
+- [Descent of classifying maps](src/categories/34-descent-of-classifying-maps.rzk.md)
+  extends a small classifying map along localization and verifies
+  that the classified comparison is homotopy cartesian.
+- [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
+  proves the mapping universal property of the total-space localization
+  at the cocartesian lifts of marked arrows. The proof uses
+  [marked extension of dependent sections](src/categories/37-marked-dependent-sections.rzk.md)
+  and the [pointwise mapping test](src/categories/36-marked-lifts-and-mapping-tests.rzk.md).
