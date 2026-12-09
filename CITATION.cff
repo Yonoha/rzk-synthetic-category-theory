@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata and include the commit SHA you used."
+title: "Rzk Formalizations"
+type: software
+authors:
+  - family-names: "Akasaka"
+    given-names: "Keima"
+    website: "https://github.com/Yonoha"
+repository-code: "https://github.com/Yonoha/rzk-formalizations"
+license: MIT
