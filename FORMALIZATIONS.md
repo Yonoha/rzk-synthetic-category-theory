@@ -61,6 +61,9 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   adjoint of a cocartesian family using limits and colimits on their
   fibers. The lift factorization proofs give base change for pullbacks
   presented by substitution of type families.
+- [Cartesian and cocartesian lifts of diagrams](src/categories/20-cartesian-and-cocartesian-diagrams.rzk.md)
+  constructs the lifts in a dependent diagram family and uses them to
+  combine a base cone or cocone with one in its vertex fiber.
 - [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
   proves the identity and horizontal pasting laws for the left and right
   mates, with transport along the specified commutativity paths.
