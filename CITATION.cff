@@ -6,5 +6,5 @@ authors:
   - family-names: "Akasaka"
     given-names: "Keima"
     website: "https://github.com/Yonoha"
-repository-code: "https://github.com/Yonoha/rzk-synthetic-category-theory"
+repository-code: "https://github.com/higher-category-formalization/rzk-formalizations"
 license: MIT

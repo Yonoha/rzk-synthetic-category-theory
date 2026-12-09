@@ -105,6 +105,10 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 
 ## Discrete reflections and Quillen's theorem B
 
+- [Quillen B with a small classifier](src/categories/49-quillen-b-with-small-classifier.rzk.md)
+  constructs the reflected total type and the homotopy-fiber comparison
+  from a small discrete classifier of the reflected comma types.
+
 - [Discrete reflections of families](src/categories/31-discrete-reflections-of-families.rzk.md)
   proves extension of dependent sections along a discrete reflection and
   constructs a reflection on total types from fiberwise reflections.
@@ -117,6 +121,21 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Quillen B under a right or left fibration](src/categories/35-quillen-b-base-change.rzk.md)
   identifies the comparison on relative comma types and derives the
   corresponding homotopy cartesian square of discrete reflections.
+  [Cofinal factorizations](src/categories/45-quillen-b-cofinal-factorizations.rzk.md)
+  extend this to the supplied smooth or proper factorizations.
+- [Cartesian and cocartesian comma families](src/categories/41-cartesian-and-cocartesian-comma-families.rzk.md)
+  proves the lift factorization property using
+  [composition prisms](src/categories/40-comma-factorization-prisms.rzk.md)
+  and [outer horns with an identity edge](src/categories/39-degenerate-outer-tetrahedron-horns.rzk.md).
+  [Segalness and naturality](src/categories/48-innerness-of-relative-comma-families.rzk.md)
+  supplies the inner family structures and compatibility with target maps.
+- [Reflected comma monodromy](src/categories/42-monodromy-of-reflected-comma-families.rzk.md)
+  relates the transition equivalences to transport.
+  [The converse of the fiber criterion](src/categories/47-converse-of-quillen-b-fiber-criterion.rzk.md)
+  derives those equivalences from fiber comparisons.
+- [Canonicity of the fiber comparison](src/categories/43-canonicity-of-quillen-b.rzk.md)
+  compares arbitrary chosen reflections and identifies the comparison with
+  the arrow-based map into the homotopy fiber.
 
 ## Descent and marked localization
 
@@ -128,3 +147,10 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   at the cocartesian lifts of marked arrows. The proof uses
   [marked extension of dependent sections](src/categories/37-marked-dependent-sections.rzk.md)
   and the [pointwise mapping test](src/categories/36-marked-lifts-and-mapping-tests.rzk.md).
+- [Descent over a Grothendieck colimit presentation](src/categories/46-descent-over-grothendieck-colimits.rzk.md)
+  gives pullback squares on the original fibers and the marked localization
+  on the total space, with the colimit presentation and mapping-family
+  condition specified as inputs.
+- [Examples of descent and Quillen B](src/categories/44-quillen-b-and-descent-examples.rzk.md)
+  verifies the identity functor, discrete bases, and constant families, and
+  proves localization of a product projection by currying.

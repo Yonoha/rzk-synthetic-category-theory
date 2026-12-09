@@ -20,15 +20,15 @@ Clone this repository with its submodule and install
 [Rzk v0.11.4](https://github.com/rzk-lang/rzk/releases/tag/v0.11.4).
 
 ```sh
-git clone --recurse-submodules https://github.com/Yonoha/rzk-synthetic-category-theory.git
-cd rzk-synthetic-category-theory
+git clone --recurse-submodules https://github.com/higher-category-formalization/rzk-formalizations.git
+cd rzk-formalizations
 rzk typecheck
 ```
 
 For an existing checkout, run `git submodule update --init` before typechecking.
 The [sHoTT](https://github.com/rzk-lang/sHoTT) dependency is pinned to a commit
 and loaded before the project's modules through [rzk.yaml](rzk.yaml).
-[GitHub Actions](https://github.com/Yonoha/rzk-synthetic-category-theory/actions/workflows/typecheck.yml)
+[GitHub Actions](https://github.com/higher-category-formalization/rzk-formalizations/actions/workflows/typecheck.yml)
 runs the same project typecheck on pushes and pull requests.
 
 ## Citation
