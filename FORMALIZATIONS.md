@@ -27,6 +27,10 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   corresponding comma types. It proves that restriction along an initial
   functor preserves and reflects limits, and restriction along a final
   functor preserves and reflects colimits.
+- [Cofinality of maps between total types](src/categories/18-cofinality-of-total-types.rzk.md)
+  derives initiality and finality of total maps from the fiber maps.
+  It also proves stability under the corresponding cartesian or
+  cocartesian base change and applies it to restricting universal cones.
 
 ## Kan extensions
 
