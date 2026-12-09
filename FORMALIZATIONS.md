@@ -69,6 +69,16 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Composition of cartesian and cocartesian arrows](src/categories/25-cartesian-and-cocartesian-composition.rzk.md)
   proves closure under composition using
   [relative fillers for inner tetrahedral horns](src/categories/24-relative-inner-tetrahedron-fillers.rzk.md).
+- [Limits and colimits in total types](src/categories/29-limits-and-colimits-in-total-types.rzk.md)
+  constructs universal cones and cocones from a base (co)limit and a
+  fiber (co)limit preserved by the chosen transitions. The projection
+  preserves the constructed (co)cone. The proof uses
+  [transport of fiber cones](src/categories/28-universal-cones-under-transition.rzk.md),
+  [triangular presentations of cone morphisms](src/categories/26-cone-morphisms-as-triangles.rzk.md),
+  and [pasting of dependent triangles](src/categories/27-dependent-triangle-pasting.rzk.md).
+- [Examples of the total-type constructions](src/categories/30-total-type-examples.rzk.md)
+  checks the terminal type, product projections, and final base change
+  for a covariant representable family.
 - [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
   proves the identity and horizontal pasting laws for the left and right
   mates, with transport along the specified commutativity paths.

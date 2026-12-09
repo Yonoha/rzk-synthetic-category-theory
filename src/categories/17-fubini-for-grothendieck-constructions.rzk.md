@@ -16,6 +16,13 @@ diagram takes values in a fixed Segal target.
 
 ## Diagonal adjunctions and chosen cones
 
+The iterated computation corresponds to
+[Cisinski–Cnossen–Walde, Lemma 13.3.1](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/colimits-indexed-by-colimits/index.html).
+Here the (co)limits and their choices live in simplicial type theory.
+The comparison concerns the total type of the family. Passing to a
+localized colimit category as in Corollary 13.3.2 would additionally
+require a suitable localization theorem.
+
 ```rzk
 #lang rzk-1
 

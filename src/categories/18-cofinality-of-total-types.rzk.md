@@ -10,8 +10,15 @@ type of the map of bases. Cartesian or cocartesian lifts identify its
 fibers with slices or coslices. These have an identity as terminal or
 initial object, supplying the weak contractibility input to Quillen A.
 The base-change cases use pullbacks presented by substitution of type
-families. For the proper and smooth framework for such statements,
-see [Cisinski–Cnossen–Walde, Chapter 9](https://animarium.org/synthetic-category-theory/chapter/cofinality/index.html).
+families. The proof of
+[Gratzer–Weinberger–Buchholtz, v4, Theorem 5.26](https://arxiv.org/pdf/2501.13229v4#page=34)
+identifies the same slice and coslice fibers of the comma type. Here
+weak contractibility is expressed by restriction of constant sections
+as in the preceding Quillen A module, while their statement uses
+groupoid completion and pullbacks of crisp functors.
+The cone and cocone comparison specializes cofinality invariance
+to these total types. See also
+[Cisinski–Cnossen–Walde, Section 13.1](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/cofinality-and-pointwise-kan-extensions/index.html).
 
 ```rzk
 #lang rzk-1

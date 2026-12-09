@@ -208,3 +208,42 @@ The last two equations verify the projections of these cones.
 
 #end base-cone-diagram-lifts
 ```
+
+## Innerness of the diagram family
+
+The total type of the dependent diagram family is the type of diagrams
+in the original total type. Compositions in it amount to a dependent
+product of the componentwise compositions. The base diagram type and
+each dependent diagram type are also Segal.
+
+```rzk
+#def is-inner-dependent-diagram-family
+  ( funext : FunExt)
+  ( I B : U)
+  ( P : B → U)
+  ( inner-P : is-inner-family B P)
+  : is-inner-family (I → B) (dependent-diagram-family I B P)
+  :=
+    let E : U := total-type B P in
+    let D : U := total-type (I → B) (dependent-diagram-family I B P) in
+    let evaluate : (i : I) → D → E := \ i (b , s) → (b i , s i) in
+    let collect : (I → E) → D := \ v → (\ i → first (v i) , \ i → second (v i)) in
+    let seg-E : is-segal E := is-segal-total-type-is-inner B P inner-P in
+    ( ( is-segal-function-type funext I (\ _ → B) (\ _ → is-segal-base-is-inner B P inner-P)
+      , \ x y z f g →
+        let comp-D : U := Σ (h : hom D x z) , hom2 D x y z f g h in
+        let comp-E : I → U := \ i →
+          Σ (h : hom E (evaluate i x) (evaluate i z)) ,
+            hom2 E (evaluate i x) (evaluate i y) (evaluate i z)
+              (\ t → evaluate i (f t)) (\ t → evaluate i (g t)) h in
+        let split : comp-D → (i : I) → comp-E i :=
+          \ (h , T) i → (\ t → evaluate i (h t) , \ ts → evaluate i (T ts)) in
+        let join : ((i : I) → comp-E i) → comp-D :=
+          \ f → (\ t → collect (\ i → first (f i) t) , \ ts → collect (\ i → second (f i) ts)) in
+        is-contr-equiv-is-contr' comp-D ((i : I) → comp-E i)
+          (split , ((join , \ _ → refl) , (join , \ _ → refl)))
+          (weakfunext-funext funext I comp-E
+            (\ i → seg-E (evaluate i x) (evaluate i y) (evaluate i z)
+              (\ t → evaluate i (f t)) (\ t → evaluate i (g t)))))
+    , \ b → is-segal-function-type funext I (\ i → P (b i)) (\ i → second inner-P (b i)))
+```
