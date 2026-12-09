@@ -64,6 +64,8 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Cartesian and cocartesian lifts of diagrams](src/categories/20-cartesian-and-cocartesian-diagrams.rzk.md)
   constructs the lifts in a dependent diagram family and uses them to
   combine a base cone or cocone with one in its vertex fiber.
+- [Identity laws for cartesian and cocartesian arrows](src/categories/23-cartesian-and-cocartesian-arrow-laws.rzk.md)
+  proves the lifting property for fiber identities.
 - [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
   proves the identity and horizontal pasting laws for the left and right
   mates, with transport along the specified commutativity paths.
@@ -81,3 +83,9 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   cocartesian family by iterating over the fibers and the base. The
   natural comparison with chosen limits or colimits preserves the
   universal cones or cocones.
+- [Fubini for a tower of families](src/categories/21-fubini-for-towers.rzk.md)
+  identifies the two natural comparison maps for three successive
+  (co)limit computations.
+- [Reindexing the Fubini comparison](src/categories/22-fubini-base-change.rzk.md)
+  identifies the comparison after reindexing with the pasting of the
+  fiberwise Beck–Chevalley map and the map on (co)limits of the bases.
