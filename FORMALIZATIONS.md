@@ -42,3 +42,8 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   pointwise cones or cocones. Initiality of the right comma comparisons
   and finality of the left comma comparisons give the respective natural
   isomorphisms, with weakly contractible comma criteria from Quillen's theorem A.
+- [Fiberwise Kan extensions](src/categories/10-fiberwise-kan-extensions.rzk.md)
+  computes the right Kan adjoint of a cartesian family and the left Kan
+  adjoint of a cocartesian family using limits and colimits on their
+  fibers. The lift factorization proofs give base change for pullbacks
+  presented by substitution of type families.
