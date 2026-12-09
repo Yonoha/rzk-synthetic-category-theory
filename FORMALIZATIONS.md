@@ -37,3 +37,8 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   proves that the comparisons for the identity functor and for two
   composable functors are natural isomorphisms, for both left and right
   Kan extensions.
+- [Beck–Chevalley comparisons](src/categories/09-beck-chevalley.rzk.md)
+  identifies both mates of a commuting square with restriction of the
+  pointwise cones or cocones. Initiality of the right comma comparisons
+  and finality of the left comma comparisons give the respective natural
+  isomorphisms, with weakly contractible comma criteria from Quillen's theorem A.
