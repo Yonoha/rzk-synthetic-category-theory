@@ -293,8 +293,8 @@ The arrows in the equations are the binary comparisons from
   limit (comma-under D E w b) C (right-kan-comma-diagram D E C w F b)
 #variable limits-vu : (F : A → C) → (b : D) →
   limit (comma-under A D (\ a → v (u a)) b) C (right-kan-comma-diagram A D C (\ a → v (u a)) F b)
-#variable limits-wv : (F : B → C) → (b : E) →
-  limit (comma-under B E (\ b → w (v b)) b) C (right-kan-comma-diagram B E C (\ b → w (v b)) F b)
+#variable limits-wv : (F : B → C) → (e : E) →
+  limit (comma-under B E (\ b → w (v b)) e) C (right-kan-comma-diagram B E C (\ b → w (v b)) F e)
 #variable limits-wvu : (F : A → C) → (b : E) →
   limit (comma-under A E (\ a → w (v (u a))) b) C (right-kan-comma-diagram A E C (\ a → w (v (u a))) F b)
 
@@ -340,8 +340,8 @@ The arrows in the equations are the binary comparisons from
   colimit (comma-over D E w b) C (left-kan-comma-diagram D E C w F b)
 #variable colimits-vu : (F : A → C) → (b : D) →
   colimit (comma-over A D (\ a → v (u a)) b) C (left-kan-comma-diagram A D C (\ a → v (u a)) F b)
-#variable colimits-wv : (F : B → C) → (b : E) →
-  colimit (comma-over B E (\ b → w (v b)) b) C (left-kan-comma-diagram B E C (\ b → w (v b)) F b)
+#variable colimits-wv : (F : B → C) → (e : E) →
+  colimit (comma-over B E (\ b → w (v b)) e) C (left-kan-comma-diagram B E C (\ b → w (v b)) F e)
 #variable colimits-wvu : (F : A → C) → (b : E) →
   colimit (comma-over A E (\ a → w (v (u a))) b) C (left-kan-comma-diagram A E C (\ a → w (v (u a))) F b)
 
