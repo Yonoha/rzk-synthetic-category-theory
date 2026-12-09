@@ -121,25 +121,9 @@ attachment step of the kind used in the factorization in
   : Equiv-of-maps (realised-triangle → S) (realised-inner-horn → S)
       (\ g x → g (realised-inner-horn-inclusion x)) (Δ² → S) (Λ → S) (horn-restriction S)
   :=
-    let X : U := realised-inner-horn in
-    let Y : U := realised-triangle in
-    let L : U := Δ² → S in
-    let R : U := Λ → S in
-    let triangle-eval : (Y → S) → L := \ g p → g (realised-shape-point (2 × 2) Δ² p) in
-    let horn-eval : (X → S) → R := \ g p → g (realised-shape-point (2 × 2) Λ²₁ p) in
-    let triangle-fold : L → Y → S := rec-realised-shape (2 × 2) Δ² S in
-    let horn-fold : R → X → S := rec-realised-shape (2 × 2) Λ²₁ S in
-    let eT : is-equiv (Y → S) L triangle-eval :=
-      ((triangle-fold , \ g →
-        eq-htpy funext Y (\ _ → S) (triangle-fold (triangle-eval g)) g
-          (ind-realised-shape (2 × 2) Δ² (\ y → triangle-fold (triangle-eval g) y = g y) (\ _ → refl))) ,
-        (triangle-fold , \ _ → refl)) in
-    let eH : is-equiv (X → S) R horn-eval :=
-      ((horn-fold , \ g →
-        eq-htpy funext X (\ _ → S) (horn-fold (horn-eval g)) g
-          (ind-realised-shape (2 × 2) Λ²₁ (\ x → horn-fold (horn-eval g) x = g x) (\ _ → refl))) ,
-        (horn-fold , \ _ → refl)) in
-    (((triangle-eval , horn-eval) , \ _ → refl) , (eT , eH))
+    let eT := equiv-maps-from-realised-shape funext (2 × 2) Δ² S in
+    let eH := equiv-maps-from-realised-shape funext (2 × 2) Λ²₁ S in
+    (((first eT , first eH) , \ _ → refl) , (second eT , second eH))
 
 #def is-equiv-realised-inner-horn-restriction-into-segal
   ( funext : FunExt)

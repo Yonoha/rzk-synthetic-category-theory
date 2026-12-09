@@ -11,6 +11,22 @@ ordinary base change.
 #data realised-shape (I : CUBE) (phi : I → TOPE) :=
   realised-shape-point (p : phi)
 
+#def equiv-maps-from-realised-shape
+  ( funext : FunExt)
+  ( I : CUBE)
+  ( phi : I → TOPE)
+  ( S : U)
+  : Equiv (realised-shape I phi → S) ((p : phi) → S)
+  :=
+    let X : U := realised-shape I phi in
+    let F : U := (p : phi) → S in
+    let evaluate : (X → S) → F := \ g p → g (realised-shape-point I phi p) in
+    let assemble : F → X → S := rec-realised-shape I phi S in
+    ( evaluate
+    , ( (assemble , \ g → eq-htpy funext X (\ _ → S) (assemble (evaluate g)) g
+          (ind-realised-shape I phi (\ x → assemble (evaluate g) x = g x) (\ _ → refl)))
+      , (assemble , \ _ → refl)))
+
 #def realised-shape-family
   ( I : CUBE)
   ( phi : I → TOPE)
