@@ -102,3 +102,15 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Reindexing the Fubini comparison](src/categories/22-fubini-base-change.rzk.md)
   identifies the comparison after reindexing with the pasting of the
   fiberwise Beck–Chevalley map and the map on (co)limits of the bases.
+
+## Discrete reflections and Quillen's theorem B
+
+- [Discrete reflections of families](src/categories/31-discrete-reflections-of-families.rzk.md)
+  proves extension of dependent sections along a discrete reflection and
+  constructs a reflection on total types from fiberwise reflections.
+- [The fiber comparison in Quillen's theorem B](src/categories/32-quillen-b-fiber-comparison.rzk.md)
+  compares the reflected relative slice or coslice with the homotopy fiber
+  when the reflected comma family is given coherently on the reflected base.
+- [Transitions of relative slices and coslices](src/categories/33-relative-comma-transitions.rzk.md)
+  constructs the transition arrows and verifies identity, composition and
+  compatibility with changing the source.
