@@ -13,6 +13,9 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   constructs natural isomorphisms comparing adjoints to a fixed functor.
   It proves their identity and composition laws and compatibility with units
   and counits.
+- [Units and counits of composite transposing adjunctions](src/categories/13-composite-adjunctions.rzk.md)
+  computes the composite unit and counit, characterizes comparison arrows,
+  and proves that the comparisons respect whiskering.
 
 ## Limits and cofinality
 
@@ -37,6 +40,9 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   proves that the comparisons for the identity functor and for two
   composable functors are natural isomorphisms, for both left and right
   Kan extensions.
+- [Coherence for three-fold Kan composition](src/categories/14-triple-kan-composition.rzk.md)
+  proves that the two orders of applying the binary comparison give the
+  same natural transformation for both left and right Kan extensions.
 - [Beck–Chevalley comparisons](src/categories/09-beck-chevalley.rzk.md)
   identifies both mates of a commuting square with restriction of the
   pointwise cones or cocones. Initiality of the right comma comparisons
