@@ -56,6 +56,11 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
   proves the identity and horizontal pasting laws for the left and right
   mates, with transport along the specified commutativity paths.
+- [Vertical pasting of Beck–Chevalley comparisons](src/categories/16-beck-chevalley-vertical.rzk.md)
+  proves that pasting the mates for two consecutive squares agrees with
+  taking the mate of their outer rectangle, after the binary Kan
+  comparisons. The proof uses the
+  [component equations for composite Kan adjunctions](src/categories/15-kan-composition-components.rzk.md).
 - [Kan extensions to the terminal type](src/categories/12-kan-extensions-to-unit.rzk.md)
   specializes the right and left constructions to ordinary limits and
   colimits and identifies the resulting cones and cocones with the
