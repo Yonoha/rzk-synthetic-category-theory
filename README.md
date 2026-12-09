@@ -20,6 +20,8 @@ names, and the corresponding results in the literature.
 - [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
 - [Quillen's theorem A and restriction of limits and colimits](src/categories/05-quillen-theorem-a.rzk.md)
 - [Pointwise left Kan extensions](src/categories/06-pointwise-left-kan-extensions.rzk.md)
+- [Comparisons of transposing adjunctions](src/categories/07-transposing-adjunction-comparisons.rzk.md)
+- [Identity and binary composition of pointwise Kan extensions](src/categories/08-kan-extension-composition.rzk.md)
 
 ## Typechecking
 
