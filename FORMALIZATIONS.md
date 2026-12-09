@@ -229,3 +229,10 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   computes the leg fibers at each shape point. The comparison has
   contractible fibers over the horn. The general Segal mapping test
   for the joins remains open here.
+- [Coherent cocartesian lifts over an interval](src/categories/69-coherent-cocartesian-lifts-over-an-interval.rzk.md)
+  proves cancellation from a cocartesian first edge and composite, and
+  constructs prefix-lift sections whose subarrows are cocartesian.
+- [Right adjoint to endpoint evaluation](src/categories/70-right-adjoint-to-endpoint-evaluation.rzk.md)
+  proves that evaluation at the last fiber on sections along a fixed base
+  arrow has a fully faithful right adjoint given by precomposition with
+  cocartesian transport. The section type is Rezk when the target is Rezk.
