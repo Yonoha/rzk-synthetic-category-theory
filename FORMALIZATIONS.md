@@ -188,5 +188,18 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   closure of exponentiable families under composition.
 - [Factorizations through cocartesian lifts](src/categories/56-cocartesian-flat-factorizations.rzk.md)
   proves weak contractibility of factorizations of a dependent arrow
-  over a fixed base triangle. The general implication from this
-  factorization test to relative inner-horn filling remains open here.
+  over a fixed base triangle.
+- [Outer horns with a cocartesian edge](src/categories/57-cocartesian-outer-tetrahedra.rzk.md)
+  proves the relative outer tetrahedral filling property.
+- [Initiality in dependent factorizations](src/categories/58-initiality-in-dependent-factorizations.rzk.md)
+  proves that the factorization type is Segal and that the
+  factorization through a chosen cocartesian lift is initial.
+- [Diagonal images of cocartesian horns](src/categories/59-diagonal-images-of-cocartesian-horns.rzk.md)
+  gives a contractible choice of the common image of a dependent
+  diagonal and its comparison triangles in a Segal target.
+- [Composition of dependent arrow correspondences](src/categories/60-composition-of-dependent-arrow-correspondences.rzk.md)
+  identifies the type of diagonal arrows as the discrete reflection
+  of the type of composable pairs through the middle fiber.
+
+The passage from the discrete reflection of composable pairs to the
+relative inner-horn extension property remains open in this development.
