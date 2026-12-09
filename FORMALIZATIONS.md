@@ -218,3 +218,14 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   constructs the homotopy pushout and proves its mapping property. The
   remaining exponentiability criterion is that the comparison map induces
   an equivalence on maps into Segal targets.
+- [The flattening lemma for homotopy pushouts](src/categories/66-flattening-homotopy-pushouts.rzk.md)
+  proves the dependent mapping property and identifies the total type
+  of a family over a pushout with the pushout of its dependent sums.
+- [Fibers of the covariant triangle comparison](src/categories/67-fibers-of-covariant-triangle-comparison.rzk.md)
+  computes each fiber as a join of the two leg fibers. It gives a
+  criterion using maps from these joins into a fixed Segal target.
+- [Paths in realised shapes](src/categories/68-paths-in-realised-shapes.rzk.md)
+  proves that the realised inner horn includes by an embedding and
+  computes the leg fibers at each shape point. The comparison has
+  contractible fibers over the horn. The general Segal mapping test
+  for the joins remains open here.
