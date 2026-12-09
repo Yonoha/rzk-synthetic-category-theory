@@ -66,6 +66,9 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   combine a base cone or cocone with one in its vertex fiber.
 - [Identity laws for cartesian and cocartesian arrows](src/categories/23-cartesian-and-cocartesian-arrow-laws.rzk.md)
   proves the lifting property for fiber identities.
+- [Composition of cartesian and cocartesian arrows](src/categories/25-cartesian-and-cocartesian-composition.rzk.md)
+  proves closure under composition using
+  [relative fillers for inner tetrahedral horns](src/categories/24-relative-inner-tetrahedron-fillers.rzk.md).
 - [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
   proves the identity and horizontal pasting laws for the left and right
   mates, with transport along the specified commutativity paths.
