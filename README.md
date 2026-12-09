@@ -37,8 +37,6 @@ and loaded before the project's modules through [rzk.yaml](rzk.yaml).
 [GitHub Actions](https://github.com/Yonoha/rzk-synthetic-category-theory/actions/workflows/typecheck.yml)
 runs the same project typecheck on pushes and pull requests.
 
-<a name="next-milestone-pointwise-right-kan-extensions"></a>
-
 ## Pointwise right Kan extensions
 
 Given a functor $u:A\to B$ and chosen limits in $C$ for the comma diagrams
