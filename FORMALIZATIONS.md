@@ -47,3 +47,6 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   adjoint of a cocartesian family using limits and colimits on their
   fibers. The lift factorization proofs give base change for pullbacks
   presented by substitution of type families.
+- [Coherence of the Beck–Chevalley comparisons](src/categories/11-beck-chevalley-coherence.rzk.md)
+  proves the identity and horizontal pasting laws for the left and right
+  mates, with transport along the specified commutativity paths.
