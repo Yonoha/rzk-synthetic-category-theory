@@ -236,3 +236,16 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   proves that evaluation at the last fiber on sections along a fixed base
   arrow has a fully faithful right adjoint given by precomposition with
   cocartesian transport. The section type is Rezk when the target is Rezk.
+- [Transport towards a diagonal](src/categories/71-diagonal-transport-in-a-base-triangle.rzk.md)
+  constructs transverse cocartesian lifts with fixed values on the diagonal
+  and the right edge, and compares the endpoints of the remaining lifts.
+- [Adjunctions for restriction to a diagonal](src/categories/72-diagonal-section-adjunction.rzk.md)
+  proves that restriction to the diagonal admits a fully faithful right
+  adjoint on both the full triangle and its diagonal-and-right outer horn.
+- [Terminal fillers for precomposition](src/categories/73-terminal-fillers-for-precomposition.rzk.md)
+  gives a terminal object in each space of factorizations through the
+  precomposition edge. In particular, maps out of that space into any
+  discrete target are determined by their constant value.
+- [Invertibility of diagonal normalization](src/categories/74-invertibility-of-diagonal-normalization.rzk.md)
+  characterizes contractibility of the filler type for a Rezk target by
+  pointwise invertibility of the normalization arrows.
