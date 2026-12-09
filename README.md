@@ -35,28 +35,6 @@ and loaded before the project's modules through [rzk.yaml](rzk.yaml).
 [GitHub Actions](https://github.com/Yonoha/rzk-synthetic-category-theory/actions/workflows/typecheck.yml)
 runs the same project typecheck on pushes and pull requests.
 
-## Next milestone: pointwise right Kan extensions
-
-The planned theorem concerns a functor $u:A\to B$ between small synthetic
-$(\infty,1)$-categories and a target $C$ with the required small limits. Construct
-a right adjoint $\operatorname{Ran}_u$ to precomposition
-$u^*:\operatorname{Fun}(B,C)\to\operatorname{Fun}(A,C)$ and prove the pointwise
-formula
-
-$$
-(\operatorname{Ran}_u F)(b)
-\simeq \lim_{(a,\,b\to u(a))\in(b\downarrow u)}F(a)
-\qquad (F:A\to C,\ b\in B).
-$$
-
-The proof should construct the comma categories $(b\downarrow u)$ and
-their projections to $A$, assemble the limit cones as $b$ varies, and
-verify that their induced counit satisfies the adjunction's universal
-property. The case $u:A\to 1$ should recover the existing limit
-construction and its cone for the relevant diagram shape. The formal
-statement will record the size and type-theoretic assumptions used.
-[Gratzer–Weinberger–Buchholtz, v4, Theorem 5.4](https://arxiv.org/pdf/2501.13229v4#page=30)
-
 ## Citation
 
 To cite a formalization, cite *Rzk Formalizations* by Keima Akasaka and include
