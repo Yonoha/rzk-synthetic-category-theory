@@ -9,6 +9,7 @@ to formalize results from papers and ongoing research.
 
 - [Final objects in function types](src/categories/01-final-objects.rzk.md)
 - [Adjunctions induced by postcomposition](src/categories/02-adjunctions.rzk.md)
+- [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
 
 The first line of development concerns adjunctions and pointwise limits.
 Related results in synthetic category theory and type theory can be added as
