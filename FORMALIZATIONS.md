@@ -200,6 +200,13 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
 - [Composition of dependent arrow correspondences](src/categories/60-composition-of-dependent-arrow-correspondences.rzk.md)
   identifies the type of diagonal arrows as the discrete reflection
   of the type of composable pairs through the middle fiber.
-
-The passage from the discrete reflection of composable pairs to the
-relative inner-horn extension property remains open in this development.
+- [Reduction to covariant representables](src/categories/61-exponentiability-from-covariant-representables.rzk.md)
+  reduces exponentiability of cocartesian families with Rezk fibers
+  to exponentiability of the covariant representables on the same base.
+- [Shape totals and the Segal completion criterion](src/categories/62-shape-totals-and-segal-completion.rzk.md)
+  uses Rzk's shape-realisation rule to identify relative horn filling
+  with restriction of maps on the two realised totals.
+- [Gluing a triangle of covariant fibers](src/categories/63-covariant-triangle-gluing.rzk.md)
+  constructs the comparison with the constant initial fiber and
+  derives Grothendieck descent from the resulting gluing criterion
+  for covariant representables. The gluing comparison is an input.
