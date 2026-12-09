@@ -18,6 +18,7 @@ names, and the corresponding results in the literature.
 - [Adjunctions induced by postcomposition](src/categories/02-adjunctions.rzk.md)
 - [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
 - [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
+- [Quillen's theorem A and restriction of limits and colimits](src/categories/05-quillen-theorem-a.rzk.md)
 
 ## Typechecking
 
@@ -57,6 +58,19 @@ limiting cones with the counit, and shows that restriction followed by the
 counit is an equivalence on natural transformations. The adjunction uses
 function extensionality and the Segal conditions on $B$ and $C$.
 [Gratzer–Weinberger–Buchholtz, v4, Theorem 5.4](https://arxiv.org/pdf/2501.13229v4#page=30)
+
+## Quillen's theorem A
+
+Initiality of $u:A\to B$ is equivalent to weak contractibility of every
+$(u\downarrow b)$. Finality is equivalent to weak contractibility of every
+$(b\downarrow u)$. Here a type $K$ is weakly contractible when the constant-map
+function $S\to(K\to S)$ is an equivalence for every directed-discrete type
+$S$. A supplied discrete reflection of $K$ is contractible exactly when
+$K$ has this property. The formalization also proves that restriction along
+initial functors preserves and reflects limits, and restriction along final
+functors preserves and reflects colimits.
+[Gratzer–Weinberger–Buchholtz, v4, §§5.2–5.3](https://arxiv.org/pdf/2501.13229v4#page=30)
+· [Cisinski–Cnossen–Walde, Chapter 9](https://animarium.org/synthetic-category-theory/chapter/cofinality/index.html)
 
 ## Citation
 
