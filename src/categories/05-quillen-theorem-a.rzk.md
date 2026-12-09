@@ -264,6 +264,28 @@ The cocone argument uses the contravariant family
 \(b\mapsto\operatorname{hom}_C(Fb,c)\).
 
 ```rzk
+#def equiv-restrict-cone-at-is-initial
+  ( A B C : U)
+  ( is-segal-C : is-segal C)
+  ( u : A → B)
+  ( F : B → C)
+  ( initial-u : is-initial-functor A B u)
+  ( c : C)
+  : Equiv (family-cone B C F c) (family-cone A C (\ a → F (u a)) c)
+  :=
+    let P : B → U := \ b → hom C c (F b) in
+    let branches : U := (a : A) → P (u a) in
+    let target : U := family-cone A C (\ a → F (u a)) c in
+    equiv-triple-comp
+      (family-cone B C F c) ((b : B) → P b) branches target
+      (equiv-components-nat-trans B (\ _ → C) (constant B C c) F)
+      ( restrict-sections A B u P
+      , initial-u P
+        (is-covariant-substitution-is-covariant C B (hom C c)
+          (is-covariant-representable-is-segal C is-segal-C c) F))
+      (inv-equiv target branches
+        (equiv-components-nat-trans A (\ _ → C) (constant A C c) (\ a → F (u a))))
+
 #def equiv-restrict-cones-is-initial
   ( A B C : U)
   ( is-segal-C : is-segal C)
@@ -275,19 +297,29 @@ The cocone argument uses the contravariant family
     total-equiv-family-of-equiv C
       (family-cone B C F)
       (family-cone A C (\ a → F (u a)))
-      (\ c →
-        let P : B → U := \ b → hom C c (F b) in
-        let branches : U := (a : A) → P (u a) in
-        let target : U := family-cone A C (\ a → F (u a)) c in
-        equiv-triple-comp
-          (family-cone B C F c) ((b : B) → P b) branches target
-          (equiv-components-nat-trans B (\ _ → C) (constant B C c) F)
-          ( restrict-sections A B u P
-          , initial-u P
-            (is-covariant-substitution-is-covariant C B (hom C c)
-              (is-covariant-representable-is-segal C is-segal-C c) F))
-          (inv-equiv target branches
-            (equiv-components-nat-trans A (\ _ → C) (constant A C c) (\ a → F (u a)))))
+      (equiv-restrict-cone-at-is-initial A B C is-segal-C u F initial-u)
+
+#def equiv-restrict-cocone-at-is-final
+  ( A B C : U)
+  ( is-segal-C : is-segal C)
+  ( u : A → B)
+  ( F : B → C)
+  ( final-u : is-final-functor A B u)
+  ( c : C)
+  : Equiv (family-cocone B C F c) (family-cocone A C (\ a → F (u a)) c)
+  :=
+    let P : B → U := \ b → hom C (F b) c in
+    let branches : U := (a : A) → P (u a) in
+    let target : U := family-cocone A C (\ a → F (u a)) c in
+    equiv-triple-comp
+      (family-cocone B C F c) ((b : B) → P b) branches target
+      (equiv-components-nat-trans B (\ _ → C) F (constant B C c))
+      ( restrict-sections A B u P
+      , final-u P
+        (is-contravariant-substitution-is-contravariant C B (\ x → hom C x c)
+          (is-contravariant-representable-is-segal C is-segal-C c) F))
+      (inv-equiv target branches
+        (equiv-components-nat-trans A (\ _ → C) (\ a → F (u a)) (constant A C c)))
 
 #def equiv-restrict-cocones-is-final
   ( A B C : U)
@@ -300,19 +332,7 @@ The cocone argument uses the contravariant family
     total-equiv-family-of-equiv C
       (family-cocone B C F)
       (family-cocone A C (\ a → F (u a)))
-      (\ c →
-        let P : B → U := \ b → hom C (F b) c in
-        let branches : U := (a : A) → P (u a) in
-        let target : U := family-cocone A C (\ a → F (u a)) c in
-        equiv-triple-comp
-          (family-cocone B C F c) ((b : B) → P b) branches target
-          (equiv-components-nat-trans B (\ _ → C) F (constant B C c))
-          ( restrict-sections A B u P
-          , final-u P
-            (is-contravariant-substitution-is-contravariant C B (\ x → hom C x c)
-              (is-contravariant-representable-is-segal C is-segal-C c) F))
-          (inv-equiv target branches
-            (equiv-components-nat-trans A (\ _ → C) (\ a → F (u a)) (constant A C c))))
+      (equiv-restrict-cocone-at-is-final A B C is-segal-C u F final-u)
 
 #def is-final-iff-equiv-image-is-final
   ( extext : ExtExt)
@@ -714,6 +734,38 @@ the inverse equivalence gives back a cone with the same apex.
     ( first extend (first colim-restriction)
     , is-inital-equiv-is-initial extext restricted (cocone B C F)
       extend (first colim-restriction) (second colim-restriction))
+
+#def cone-of-extended-limit-restricts-to-original
+  ( extext : ExtExt)
+  ( A B C : U)
+  ( seg-C : is-segal C)
+  ( u : A → B)
+  ( F : B → C)
+  ( initial-u : is-initial-functor A B u)
+  ( given : limit A C (\ a → F (u a)))
+  : (\ t a → second (first (limit-from-restriction-is-initial extext A B C seg-C u F initial-u given)) t (u a))
+    =_{family-cone A C (\ a → F (u a)) (first (first given))} second (first given)
+  :=
+    let c : C := first (first given) in
+    inv-equiv-cancel'
+      (family-cone B C F c) (family-cone A C (\ a → F (u a)) c)
+      (equiv-restrict-cone-at-is-initial A B C seg-C u F initial-u c) (second (first given))
+
+#def cocone-of-extended-colimit-restricts-to-original
+  ( extext : ExtExt)
+  ( A B C : U)
+  ( seg-C : is-segal C)
+  ( u : A → B)
+  ( F : B → C)
+  ( final-u : is-final-functor A B u)
+  ( given : colimit A C (\ a → F (u a)))
+  : (\ t a → second (first (colimit-from-restriction-is-final extext A B C seg-C u F final-u given)) t (u a))
+    =_{family-cocone A C (\ a → F (u a)) (first (first given))} second (first given)
+  :=
+    let c : C := first (first given) in
+    inv-equiv-cancel'
+      (family-cocone B C F c) (family-cocone A C (\ a → F (u a)) c)
+      (equiv-restrict-cocone-at-is-final A B C seg-C u F final-u c) (second (first given))
 ```
 
 ## Direction checks

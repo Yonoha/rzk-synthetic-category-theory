@@ -65,3 +65,8 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   specializes the right and left constructions to ordinary limits and
   colimits and identifies the resulting cones and cocones with the
   counit and unit.
+- [Fubini for Grothendieck constructions](src/categories/17-fubini-for-grothendieck-constructions.rzk.md)
+  computes limits over a cartesian family and colimits over a
+  cocartesian family by iterating over the fibers and the base. The
+  natural comparison with chosen limits or colimits preserves the
+  universal cones or cocones.
