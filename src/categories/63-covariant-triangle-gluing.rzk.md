@@ -109,14 +109,10 @@ pushout comparison as an explicit input.
             (horn-to-triangle-dependent-shape-total B P alpha (comparison-from-constant-horn z))
             f (constant-triangle-comparison-commutes z))))
 
-#def is-equiv-restrict-maps-to-covariant-horn-from-gluing
-  uses (extext funext B P cov-P alpha S)
+#def is-equiv-forget-constant-covariant-triangle-gluing-data uses (extext funext B P cov-P alpha S)
   ( seg-S : is-segal S)
-  ( gluing : is-equiv (triangle-dependent-shape-total B P alpha → S)
-    compatible-covariant-triangle-maps restrict-to-covariant-triangle-gluing-data)
-  : is-equiv-restrict-maps-to-horn-dependent-shape-total B S P alpha
+  : is-equiv compatible-covariant-triangle-maps (horn-dependent-shape-total B P alpha → S) (\ data → first data)
   :=
-    let X : U := triangle-dependent-shape-total B P alpha → S in
     let Y : U := horn-dependent-shape-total B P alpha → S in
     let const-family : B → U := \ _ → initial-covariant-triangle-fiber in
     let test : U := initial-covariant-triangle-fiber → S in
@@ -129,11 +125,20 @@ pushout comparison as an explicit input.
     let fiber-over : Y → U := \ h →
       fib (constant-triangle-total → S) (constant-horn-total → S) restrict-const
         (\ z → h (comparison-from-constant-horn z)) in
-    is-equiv-comp X compatible-covariant-triangle-maps Y restrict-to-covariant-triangle-gluing-data gluing
-      (projection-total-type Y fiber-over)
-      (second (equiv-total-type-is-contr-fiber Y fiber-over
-        (\ h → is-contr-map-is-equiv (constant-triangle-total → S) (constant-horn-total → S)
-          restrict-const equiv-const (\ z → h (comparison-from-constant-horn z)))))
+    is-equiv-projection-total-type-is-contr-fiber Y fiber-over
+      (\ h → is-contr-map-is-equiv (constant-triangle-total → S) (constant-horn-total → S)
+        restrict-const equiv-const (\ z → h (comparison-from-constant-horn z)))
+
+#def is-equiv-restrict-maps-to-covariant-horn-from-gluing
+  uses (extext funext B P cov-P alpha S)
+  ( seg-S : is-segal S)
+  ( gluing : is-equiv (triangle-dependent-shape-total B P alpha → S)
+    compatible-covariant-triangle-maps restrict-to-covariant-triangle-gluing-data)
+  : is-equiv-restrict-maps-to-horn-dependent-shape-total B S P alpha
+  :=
+    is-equiv-comp (triangle-dependent-shape-total B P alpha → S) compatible-covariant-triangle-maps
+      (horn-dependent-shape-total B P alpha → S) restrict-to-covariant-triangle-gluing-data gluing
+      (\ data → first data) (is-equiv-forget-constant-covariant-triangle-gluing-data seg-S)
 
 #end covariant-triangle-comparison
 ```

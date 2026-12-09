@@ -182,6 +182,18 @@ exactly when the gluing test in §63 is an equivalence.
       (equiv-restrict-to-pushout-cocone funext H0 T0 H incl0 comp-H S)
       (to-compatibility , define-equiv)
 
+#def is-equiv-restrict-covariant-pushout-maps-to-horn uses (funext extext B P cov-P alpha S)
+  ( seg-S : is-segal S)
+  : is-equiv (covariant-triangle-pushout → S) (horn-dependent-shape-total B P alpha → S)
+      (\ f z → f (pushout-right (constant-horn-total B P alpha) (constant-triangle-total B P alpha)
+        (horn-dependent-shape-total B P alpha) (constant-horn-to-triangle B P alpha)
+          (comparison-from-constant-horn extext B P cov-P alpha) z))
+  :=
+    is-equiv-comp (covariant-triangle-pushout → S) (compatible-covariant-triangle-maps extext B P cov-P alpha S)
+      (horn-dependent-shape-total B P alpha → S) (first equiv-maps-from-covariant-triangle-pushout)
+      (second equiv-maps-from-covariant-triangle-pushout) (\ data → first data)
+      (is-equiv-forget-constant-covariant-triangle-gluing-data extext funext B P cov-P alpha S seg-S)
+
 #def precomposition-by-covariant-triangle-pushout-comparison uses (extext B P cov-P alpha S)
   ( f : triangle-dependent-shape-total B P alpha → S)
   : covariant-triangle-pushout → S
@@ -274,29 +286,14 @@ mapping property, this gives both directions of the criterion.
         (covariant-triangle-pushout extext B P cov-P alpha → S)
         (precomposition-by-covariant-triangle-pushout-comparison extext B P cov-P alpha S))
   :=
-    let F0 : U := initial-covariant-triangle-fiber B P alpha in
-    let H0 : U := constant-horn-total B P alpha in
-    let T0 : U := constant-triangle-total B P alpha in
     let H : U := horn-dependent-shape-total B P alpha in
     let T : U := triangle-dependent-shape-total B P alpha in
-    let test : U := F0 → S in
-    let P0 : B → U := \ _ → F0 in
-    let restrict0 : (T0 → S) → (H0 → S) := \ h z → h (constant-horn-to-triangle B P alpha z) in
-    let seg-test : is-segal test := is-segal-function-type funext F0 (\ _ → S) (\ _ → seg-S) in
-    let restrict0-equiv : is-equiv (T0 → S) (H0 → S) restrict0 :=
-      first (iff-relative-inner-horn-filling-and-restriction-on-shape-totals B S P0 alpha funext)
-        (has-unique-inner-extensions-is-segal test seg-test) in
     let X : U := T → S in
     let Y : U := compatible-covariant-triangle-maps extext B P cov-P alpha S in
     let Z : U := H → S in
     let gluing : X → Y := restrict-to-covariant-triangle-gluing-data extext funext B P cov-P alpha S in
-    let data-over : Z → U := \ h → fib (T0 → S) (H0 → S) restrict0
-      (\ z → h (comparison-from-constant-horn extext B P cov-P alpha z)) in
-    let forget : Y → Z := projection-total-type Z data-over in
-    let forget-equiv : is-equiv Y Z forget :=
-      is-equiv-projection-total-type-is-contr-fiber Z data-over
-        (\ h → is-contr-map-is-equiv (T0 → S) (H0 → S) restrict0 restrict0-equiv
-          (\ z → h (comparison-from-constant-horn extext B P cov-P alpha z))) in
+    let forget : Y → Z := \ data → first data in
+    let forget-equiv := is-equiv-forget-constant-covariant-triangle-gluing-data extext funext B P cov-P alpha S seg-S in
     let criterion := iff-covariant-triangle-gluing-and-pushout-comparison funext extext B P cov-P alpha S in
     ( \ restrict-equiv → first criterion (is-equiv-right-factor X Y Z gluing forget forget-equiv restrict-equiv)
     , \ compare-equiv →

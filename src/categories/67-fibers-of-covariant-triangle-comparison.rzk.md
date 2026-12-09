@@ -346,6 +346,29 @@ comparison and can be used without proving that it is an equivalence
 of ordinary types.
 
 ```rzk
+#def is-equiv-dependent-precomposition-from-constant-maps-on-fibers
+  ( funext : FunExt)
+  ( X Y : U)
+  ( f : X → Y)
+  ( D : Y → U)
+  ( fibers-null : (y : Y) → is-equiv (D y) (fib X Y f y → D y) (\ d _ → d))
+  : is-equiv ((y : Y) → D y) ((x : X) → D (f x)) (\ h x → h (f x))
+  :=
+    let Fibers : Y → U := fib X Y f in
+    let Tot : U := total-type Y Fibers in
+    let Output : Tot → U := \ w → D (first w) in
+    let Sections : U := (y : Y) → Fibers y → D y in
+    let extend : ((y : Y) → D y) → (w : Tot) → Output w := \ h w → h (first w) in
+    let curry := equiv-dependent-curry Y Fibers (\ y _ → D y) in
+    let eq-extend :=
+      is-equiv-right-factor ((y : Y) → D y) ((w : Tot) → Output w) Sections extend (first curry) (second curry)
+        (is-equiv-function-is-equiv-family funext Y D (\ y → Fibers y → D y)
+          (\ _ d _ → d) fibers-null) in
+    let graph := equiv-sum-of-fibers-domain X Y f in
+    is-equiv-comp ((y : Y) → D y) ((w : Tot) → Output w) ((x : X) → D (f x)) extend eq-extend
+      (\ h x → h (first graph x))
+      (is-equiv-dependent-precomposition funext X Tot (first graph) (second graph) Output)
+
 #def is-equiv-precomposition-from-constant-maps-on-fibers
   ( funext : FunExt)
   ( X Y S : U)
@@ -353,19 +376,7 @@ of ordinary types.
   ( fibers-null : (y : Y) → is-equiv S (fib X Y f y → S) (\ s _ → s))
   : is-equiv (Y → S) (X → S) (\ h x → h (f x))
   :=
-    let Fibers : Y → U := fib X Y f in
-    let Tot : U := total-type Y Fibers in
-    let Sections : U := (y : Y) → Fibers y → S in
-    let extend : (Y → S) → Tot → S := \ h w → h (first w) in
-    let curry := equiv-dependent-curry Y Fibers (\ _ _ → S) in
-    let eq-extend :=
-      is-equiv-right-factor (Y → S) (Tot → S) Sections extend (first curry) (second curry)
-        (is-equiv-function-is-equiv-family funext Y (\ _ → S) (\ y → Fibers y → S)
-          (\ _ s _ → s) fibers-null) in
-    let graph := equiv-sum-of-fibers-domain X Y f in
-    is-equiv-comp (Y → S) (Tot → S) (X → S) extend eq-extend
-      (\ h x → h (first graph x))
-      (is-equiv-dependent-precomposition funext X Tot (first graph) (second graph) (\ _ → S))
+    is-equiv-dependent-precomposition-from-constant-maps-on-fibers funext X Y f (\ _ → S) fibers-null
 
 #def is-equiv-restrict-maps-to-covariant-horn-from-constant-maps-on-fiber-joins
   ( funext : FunExt)
