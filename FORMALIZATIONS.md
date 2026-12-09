@@ -1,0 +1,39 @@
+# Formalization index
+
+The links below lead to the literate Rzk proofs and their mathematical context.
+See the [README](README.md#typechecking) for the typechecking instructions.
+
+## Functor types and adjunctions
+
+- [Final objects in function types](src/categories/01-final-objects.rzk.md)
+  constructs the constant final object from a final object in the target.
+- [Adjunctions induced by postcomposition](src/categories/02-adjunctions.rzk.md)
+  lifts transposing adjunctions to functor types.
+- [Comparisons of transposing adjunctions](src/categories/07-transposing-adjunction-comparisons.rzk.md)
+  constructs natural isomorphisms comparing adjoints to a fixed functor.
+  It proves their identity and composition laws and compatibility with units
+  and counits.
+
+## Limits and cofinality
+
+- [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
+  constructs a limit cone in a functor type from a limit adjunction in its
+  target and verifies the limiting cone at every object of the domain.
+- [Quillen's theorem A](src/categories/05-quillen-theorem-a.rzk.md)
+  characterizes initial and final functors by weak contractibility of the
+  corresponding comma types. It proves that restriction along an initial
+  functor preserves and reflects limits, and restriction along a final
+  functor preserves and reflects colimits.
+
+## Kan extensions
+
+- [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
+  constructs the right adjoint to precomposition from limits over
+  $(b\downarrow u)$ and identifies its counit and transposition.
+- [Pointwise left Kan extensions](src/categories/06-pointwise-left-kan-extensions.rzk.md)
+  constructs the left adjoint to precomposition from colimits over
+  $(u\downarrow b)$ and identifies its unit and transposition.
+- [Identity and binary composition of pointwise Kan extensions](src/categories/08-kan-extension-composition.rzk.md)
+  proves that the comparisons for the identity functor and for two
+  composable functors are natural isomorphisms, for both left and right
+  Kan extensions.
