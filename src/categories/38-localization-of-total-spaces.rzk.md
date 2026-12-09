@@ -170,40 +170,49 @@ pointwise test for invertibility over a path.
           (on-marks g)))
       (equiv-total-pullback-is-equiv V (E → S) assemble ((split , \ _ → refl) , (split , \ _ → refl)) mark-total)
 
+#def is-equiv-total-localization-restriction-at-fixed-target
+  uses (A L W rezk-L eta inverts P inner-P funext extext universal)
+  ( S : U)
+  ( rezk-S : is-rezk S)
+  ( rezk-T : is-rezk (total-type L (\ l → P l → S)))
+  : is-equiv (localization-target-total → S) (maps-inverting-marking localization-source-total marking-by-lifts S (first rezk-S))
+      (restrict-locally-inverting-map localization-source-total localization-target-total marking-by-lifts
+        (is-segal-total-type-is-inner L P inner-P) localization-total-map total-map-inverts-lifts S (first rezk-S))
+  :=
+    let E : U := localization-source-total in
+    let F : U := localization-target-total in
+    let seg-F : is-segal F := is-segal-total-type-is-inner L P inner-P in
+    let Q : L → U := \ l → P l → S in
+    let K : U := marked-sections A W L (first rezk-L) Q (first rezk-T) (eta , inverts) in
+    let M : U := maps-inverting-marking E marking-by-lifts S (first rezk-S) in
+    let section-extension := is-equiv-restrict-marked-sections funext extext A L W rezk-L eta inverts universal Q rezk-T in
+    let section-restriction : ((l : L) → Q l) → K := \ s →
+      (\ a → s (eta a) ,
+        second (restrict-locally-inverting-map A L W (first rezk-L) eta inverts
+          (total-type L Q) (first rezk-T) (\ l → (l , s l)))) in
+    let composite : Equiv (F → S) M :=
+      equiv-triple-comp (F → S) ((l : L) → Q l) K M
+        (equiv-dependent-curry L P (\ _ _ → S))
+        (section-restriction , section-extension)
+        (equiv-marked-mapping-sections-to-total-maps S rezk-S rezk-T) in
+    let restrict := restrict-locally-inverting-map E F marking-by-lifts seg-F localization-total-map
+      total-map-inverts-lifts S (first rezk-S) in
+    is-equiv-homotopy (F → S) M restrict (first composite)
+      (\ f →
+        let h : E → S := \ e → f (localization-total-map e) in
+        let r := second (restrict f) in
+        let s := second (first composite f) in
+        eq-eq-fiber-Σ (E → S) (sends-marked-arrows-to-isos E marking-by-lifts S (first rezk-S)) h r s
+          (first (is-prop-sends-marked-arrows-to-isos funext extext E marking-by-lifts S (first rezk-S) h r s)))
+      (second composite)
+
 #def localization-total-type-at-lifted-marks
   uses (A L W rezk-L eta inverts P inner-P funext extext universal)
   ( mapping-families-rezk : (S : U) → is-rezk S → is-rezk (total-type L (\ l → P l → S)))
   : is-marked-localization localization-source-total localization-target-total marking-by-lifts
       (is-segal-total-type-is-inner L P inner-P) localization-total-map total-map-inverts-lifts
   :=
-    \ S rezk-S →
-      let E : U := localization-source-total in
-      let F : U := localization-target-total in
-      let seg-F : is-segal F := is-segal-total-type-is-inner L P inner-P in
-      let rezk-T := mapping-families-rezk S rezk-S in
-      let Q : L → U := \ l → P l → S in
-      let K : U := marked-sections A W L (first rezk-L) Q (first rezk-T) (eta , inverts) in
-      let M : U := maps-inverting-marking E marking-by-lifts S (first rezk-S) in
-      let section-extension := is-equiv-restrict-marked-sections funext extext A L W rezk-L eta inverts universal Q rezk-T in
-      let section-restriction : ((l : L) → Q l) → K := \ s →
-        (\ a → s (eta a) ,
-          second (restrict-locally-inverting-map A L W (first rezk-L) eta inverts
-            (total-type L Q) (first rezk-T) (\ l → (l , s l)))) in
-      let composite : Equiv (F → S) M :=
-        equiv-triple-comp (F → S) ((l : L) → Q l) K M
-          (equiv-dependent-curry L P (\ _ _ → S))
-          (section-restriction , section-extension)
-          (equiv-marked-mapping-sections-to-total-maps S rezk-S rezk-T) in
-      let restrict := restrict-locally-inverting-map E F marking-by-lifts seg-F localization-total-map
-        total-map-inverts-lifts S (first rezk-S) in
-      is-equiv-homotopy (F → S) M restrict (first composite)
-        (\ f →
-          let h : E → S := \ e → f (localization-total-map e) in
-          let r := second (restrict f) in
-          let s := second (first composite f) in
-          eq-eq-fiber-Σ (E → S) (sends-marked-arrows-to-isos E marking-by-lifts S (first rezk-S)) h r s
-            (first (is-prop-sends-marked-arrows-to-isos funext extext E marking-by-lifts S (first rezk-S) h r s)))
-        (second composite)
+    \ S rezk-S → is-equiv-total-localization-restriction-at-fixed-target S rezk-S (mapping-families-rezk S rezk-S)
 
 #end lifted-marking-along-localization
 ```
