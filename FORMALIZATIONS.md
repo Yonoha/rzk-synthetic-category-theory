@@ -22,6 +22,10 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 - [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
   constructs a limit cone in a functor type from a limit adjunction in its
   target and verifies the limiting cone at every object of the domain.
+- [Pointwise limits and colimits of sections](src/categories/19-pointwise-limits-of-sections.rzk.md)
+  assembles dependently chosen fiber cones and cocones into universal
+  cones and cocones in the section type. Evaluation preserves the
+  universal property and its representing maps.
 - [Quillen's theorem A](src/categories/05-quillen-theorem-a.rzk.md)
   characterizes initial and final functors by weak contractibility of the
   corresponding comma types. It proves that restriction along an initial
