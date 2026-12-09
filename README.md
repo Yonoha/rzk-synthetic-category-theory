@@ -19,6 +19,7 @@ names, and the corresponding results in the literature.
 - [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
 - [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
 - [Quillen's theorem A and restriction of limits and colimits](src/categories/05-quillen-theorem-a.rzk.md)
+- [Pointwise left Kan extensions](src/categories/06-pointwise-left-kan-extensions.rzk.md)
 
 ## Typechecking
 
