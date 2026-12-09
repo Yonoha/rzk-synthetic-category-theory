@@ -11,11 +11,20 @@ original fiber.
 The theorem also supplies the marked localization on the total
 space of the pulled-back descended family, under the Rezk
 condition on the mapping families used in the test-target
-argument. This is the form of descent associated to a specified
-Grothendieck colimit presentation. The construction of those
-presentations for arbitrary diagrams in a universe of categories
-is an input to this theorem. Compare
-[Cisinski–Cnossen–Walde, Theorem 13.2.1 and Corollary 13.4.3](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/descent-and-quillen-s-theorem-b/index.html).
+argument. The localization presentation is supplied as data, as
+in the conclusion of [Cisinski–Cnossen–Walde, Theorem 13.2.1](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/limits-and-colimits-of-categories/index.html).
+
+Corollary 13.4.3 works in the universe of categories and obtains
+its classifier from the directed-univalent universal cocartesian
+fibration. This module takes the small classifier and the
+fiberwise equivalences identifying the input family as explicit
+data. Lemma 13.4.4 specializes the categorical descent result to
+animae. In the discrete setting of the Rzk development,
+`is-equiv-restrict-discrete-family` and
+`is-discrete-reflection-total-type` prove the corresponding
+extension and total-type reflection properties for supplied
+discrete reflections.
+See [Cisinski–Cnossen–Walde, §13.4.2–3](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/descent-and-quillen-s-theorem-b/index.html).
 
 ```rzk
 #lang rzk-1

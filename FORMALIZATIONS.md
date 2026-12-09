@@ -139,6 +139,14 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 
 ## Descent and marked localization
 
+The descent modules use a specified Grothendieck colimit presentation and a
+chosen small classifier. The universe `Cat` and the larger `Cat'` of
+Cisinski–Cnossen–Walde §13.4.1 are outside this development. The directed
+univalence of the universal cocartesian fibration is also outside its scope.
+The comparison uses the supplied classification and mapping data.
+See [§8.4, The universe of categories](https://animarium.org/synthetic-category-theory/section/universes-and-directed-univalence/the-universe-of-categories/index.html)
+and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/descent-and-quillen-s-theorem-b/index.html).
+
 - [Descent of classifying maps](src/categories/34-descent-of-classifying-maps.rzk.md)
   extends a small classifying map along localization and verifies
   that the classified comparison is homotopy cartesian.
