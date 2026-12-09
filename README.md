@@ -17,6 +17,7 @@ names, and the corresponding results in the literature.
 - [Final objects in function types](src/categories/01-final-objects.rzk.md)
 - [Adjunctions induced by postcomposition](src/categories/02-adjunctions.rzk.md)
 - [Pointwise limits in functor types](src/categories/03-pointwise-limits.rzk.md)
+- [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
 
 ## Typechecking
 
@@ -35,13 +36,15 @@ and loaded before the project's modules through [rzk.yaml](rzk.yaml).
 [GitHub Actions](https://github.com/Yonoha/rzk-synthetic-category-theory/actions/workflows/typecheck.yml)
 runs the same project typecheck on pushes and pull requests.
 
-## Next milestone: pointwise right Kan extensions
+<a name="next-milestone-pointwise-right-kan-extensions"></a>
 
-The planned theorem concerns a functor $u:A\to B$ between small synthetic
-$(\infty,1)$-categories and a target $C$ with the required small limits. Construct
-a right adjoint $\operatorname{Ran}_u$ to precomposition
-$u^*:\operatorname{Fun}(B,C)\to\operatorname{Fun}(A,C)$ and prove the pointwise
-formula
+## Pointwise right Kan extensions
+
+Given a functor $u:A\to B$ and chosen limits in $C$ for the comma diagrams
+$F\circ\pi_b$, the formalization constructs a right adjoint
+$\operatorname{Ran}_u$ to precomposition
+$u^*:\operatorname{Fun}(B,C)\to\operatorname{Fun}(A,C)$. It also proves the
+pointwise formula
 
 $$
 (\operatorname{Ran}_u F)(b)
@@ -49,12 +52,10 @@ $$
 \qquad (F:A\to C,\ b\in B).
 $$
 
-The proof should construct the comma categories $(b\downarrow u)$ and
-their projections to $A$, assemble the limit cones as $b$ varies, and
-verify that their induced counit satisfies the adjunction's universal
-property. The case $u:A\to 1$ should recover the existing limit
-construction and its cone for the relevant diagram shape. The formal
-statement will record the size and type-theoretic assumptions used.
+The Rzk proof constructs the comma types $(b\downarrow u)$, compares the
+limiting cones with the counit, and shows that restriction followed by the
+counit is an equivalence on natural transformations. The adjunction uses
+function extensionality and the Segal conditions on $B$ and $C$.
 [Gratzer–Weinberger–Buchholtz, v4, Theorem 5.4](https://arxiv.org/pdf/2501.13229v4#page=30)
 
 ## Citation
