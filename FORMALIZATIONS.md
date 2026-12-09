@@ -143,7 +143,8 @@ The descent modules use a specified Grothendieck colimit presentation and a
 chosen small classifier. The universe `Cat` and the larger `Cat'` of
 Cisinski–Cnossen–Walde §13.4.1 are outside this development. The directed
 univalence of the universal cocartesian fibration is also outside its scope.
-The comparison uses the supplied classification and mapping data.
+The comparison uses the supplied classification. The mapping condition is
+proved for the cases listed below.
 See [§8.4, The universe of categories](https://animarium.org/synthetic-category-theory/section/universes-and-directed-univalence/the-universe-of-categories/index.html)
 and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/descent-and-quillen-s-theorem-b/index.html).
 
@@ -162,3 +163,30 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
 - [Examples of descent and Quillen B](src/categories/44-quillen-b-and-descent-examples.rzk.md)
   verifies the identity functor, discrete bases, and constant families, and
   proves localization of a product projection by currying.
+- [Descent with exponentiable families](src/categories/54-exponentiable-descent.rzk.md)
+  derives the mapping-family condition from exponentiability and proves
+  the total-space localization for split cocartesian transports and for
+  discrete colimit bases.
+
+## Exponentiability and fiberwise functors
+
+- [Rezk completeness of dependent sums](src/categories/50-rezk-dependent-sums.rzk.md)
+  derives completeness of a Segal total type from the base and the fibers.
+- [Uniqueness of cocartesian lifts](src/categories/51-cocartesian-lift-uniqueness.rzk.md)
+  proves contractibility of lift choices with a specified source and
+  Rezk target fiber.
+- [Fiberwise functor types](src/categories/52-fiberwise-functor-types.rzk.md)
+  expresses exponentiability by relative inner horns. It proves the
+  criterion when the cocartesian transports have chosen sections or
+  chosen retractions, and for any family over a discrete base.
+- [Contravariant transports in functor types](src/categories/53-transports-in-fiberwise-functor-types.rzk.md)
+  constructs the precomposition edge and a factorization through it.
+  It proves the cartesian lifting property when the test target is discrete.
+- [Dependent products](src/categories/55-dependent-products-along-exponentiable-families.rzk.md)
+  proves that exponentiable families admit Rezk dependent products. It
+  gives the section equivalence, its compatibility with base change, and
+  closure of exponentiable families under composition.
+- [Factorizations through cocartesian lifts](src/categories/56-cocartesian-flat-factorizations.rzk.md)
+  proves weak contractibility of factorizations of a dependent arrow
+  over a fixed base triangle. The general implication from this
+  factorization test to relative inner-horn filling remains open here.

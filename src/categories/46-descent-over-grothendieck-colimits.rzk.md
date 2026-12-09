@@ -67,10 +67,10 @@ See [Cisinski–Cnossen–Walde, §13.4.2–3](https://animarium.org/synthetic-c
 #variable funext : FunExt
 #variable extext : ExtExt
 
-#def grothendieck-localization-of-descent-total
-  uses (I L X Y lifts rezk-L eta inverts universal rezk-X P inner-P cocart-P R f classified funext extext)
-  ( mapping-rezk : (g : L → X) → (S : U) → is-rezk S → is-rezk (total-type L (\ l → P (g l) → S)))
-  : Σ (g : L → X) ,
+#def grothendieck-descent-with-total-localization
+  uses (I L X Y lifts rezk-L eta inverts rezk-X P inner-P R f)
+  : U
+  := Σ (g : L → X) ,
       product ((\ a → g (eta a)) =_{grothendieck-descent-base → X} first f)
         (product (has-cocartesian-lifts L (\ l → P (g l)))
           (product
@@ -86,6 +86,11 @@ See [Cisinski–Cnossen–Walde, §13.4.2–3](https://animarium.org/synthetic-c
               (localization-total-map grothendieck-descent-base L eta (\ l → P (g l)))
               (total-map-inverts-lifts grothendieck-descent-base L grothendieck-descent-marking rezk-L eta inverts (\ l → P (g l))
                 (is-inner-family-substitution X L P inner-P g (first rezk-L))))))
+
+#def grothendieck-localization-of-descent-total
+  uses (I L X Y lifts rezk-L eta inverts universal rezk-X P inner-P cocart-P R f classified funext extext)
+  ( mapping-rezk : (g : L → X) → (S : U) → is-rezk S → is-rezk (total-type L (\ l → P (g l) → S)))
+  : grothendieck-descent-with-total-localization
   :=
     let A : U := grothendieck-descent-base in
     let W : marking A := grothendieck-descent-marking in
