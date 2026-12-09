@@ -210,3 +210,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   constructs the comparison with the constant initial fiber and
   derives Grothendieck descent from the resulting gluing criterion
   for covariant representables. The gluing comparison is an input.
+- [Pullbacks of realised shape totals](src/categories/64-pullbacks-of-shape-totals.rzk.md)
+  presents the realised totals as dependent sums over the realised shapes
+  and proves that the covariant triangle comparison square is a homotopy
+  pullback.
+- [The pushout comparison for covariant triangles](src/categories/65-pushout-comparison-for-covariant-triangles.rzk.md)
+  constructs the homotopy pushout and proves its mapping property. The
+  remaining exponentiability criterion is that the comparison map induces
+  an equivalence on maps into Segal targets.
