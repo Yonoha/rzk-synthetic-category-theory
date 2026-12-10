@@ -38,9 +38,9 @@ Definition 1.3.13 and Theorem 4.2.2.
 
 #def map-homotopy-pullback-of-cospans
   uses (L R W LL RR WW f g ff gg left right middle left-path right-path)
-  ( (r , cone) : Σ (r : R) , fib L W f (g r))
+  ( (r , fiber-point) : Σ (r : R) , fib L W f (g r))
   : Σ (r' : RR) , fib LL WW ff (gg r')
-  := (right r , map-fiber-of-cospan r cone)
+  := (right r , map-fiber-of-cospan r fiber-point)
 
 #def is-equiv-map-fiber-of-equivalent-cospan
   uses (L R W LL RR WW f g ff gg left right middle left-path right-path)
