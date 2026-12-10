@@ -155,6 +155,12 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   proves the local-target Hom comparison for Sattler–Wärn's pushout step
   and its iteration. It also proves the factorization after applying the
   right adjoint and the equivalence of compatible values in interleaved towers.
+- [Base change and descent for sequential colimits](src/categories/99d-sequential-colimit-base-change.rzk.md)
+  computes the pullback over a fixed base as a sequential colimit and
+  identifies its transition maps. Cartesian transitions give an
+  equivalence from the initial stage after base change. Given universe
+  paths for the transition equivalences, it also constructs the
+  descended family and identifies its total type.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
