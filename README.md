@@ -1,5 +1,8 @@
 # Rzk Formalizations
 
+> **Organization Hub & AI Agents**: Part of [`higher-category-formalization`](https://github.com/higher-category-formalization).
+> For the cross-repository Bilingual Blueprint, open problems, task queue (GitHub Issues), and LLM orchestration rules, start at [`synthetic-and-analytic-higher-categories`](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories) (`AGENTS.md` → `okf/index.md`).
+
 An AI-assisted formalization project for synthetic $(\infty,1)$-category theory
 in [Rzk](https://github.com/rzk-lang/rzk). It builds on simplicial homotopy type
 theory and develops reusable proofs of standard results in higher category
