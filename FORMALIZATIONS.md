@@ -224,6 +224,15 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   type with the pullback of Hom over the lower comma type. The
   comparison uses ordinary composition and the projection's
   composition law.
+- [Cartesian comma squares for pointwise left Kan extension](src/categories/99r-left-kan-cartesian-comma-squares.rzk.md)
+  proves that the square of comma types associated to a fiberwise
+  pullback is a pullback. Discrete reflection preserves the square
+  when the lower index type is discrete and the lower right
+  coefficient family is contravariant.
+- [The restriction counit on pointwise left Kan extensions](src/categories/99s-weighted-restriction-counit.rzk.md)
+  sums the representable counit comparison over a family of targets
+  and identifies the reflected double-comma type with the
+  corresponding pullback of reflected values.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
