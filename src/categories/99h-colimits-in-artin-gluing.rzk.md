@@ -80,6 +80,36 @@ colimits, as in [Sattler–Wärn, Lemma 4.1](https://arxiv.org/pdf/2603.28688#pa
       (refl , refl) h' equality
 
 
+
+#def colimit-representing-map-evaluates-at-leg
+  ( funext : FunExt)
+  ( I C : U)
+  ( seg-C : is-segal C)
+  ( D : I → C)
+  ( c : colimit I C D)
+  ( b : C)
+  ( h : hom C (first (first c)) b)
+  ( i : I)
+  : (\ t → first (second (representing-element-family-cocone-colimit funext I C seg-C D c) b) h t i)
+    =_{hom C (D i) b} comp-is-segal C seg-C (D i) (first (first c)) b (\ t → second (first c) t i) h
+  :=
+    let q := first (first c) in
+    let P := family-cocone I C D in
+    let rep := second (representing-element-family-cocone-colimit funext I C seg-C D c) in
+    let Phi : (z : C) → hom C q z → hom C (D i) z := \ z k t → first (rep z) k t i in
+    let e : first (rep q) (id-hom C q) = second (first c) :=
+      evid-yon C seg-C q P (is-covariant-family-cone-is-segal funext I C seg-C D) (second (first c)) in
+    let compute-unit := ap (P q) (hom C (D i) q) (first (rep q) (id-hom C q)) (second (first c))
+      (\ k t → k t i) e in
+    let first-leg := Phi q (id-hom C q) in
+    let canonical : hom C (D i) q := \ t → second (first c) t i in
+    let post : hom C (D i) q → hom C (D i) b := \ k → comp-is-segal C seg-C (D i) q b k h in
+    let yoneda := yon-evid-twice-pointwise C seg-C q (hom C (D i))
+      (is-covariant-representable-is-segal C seg-C (D i)) Phi b h in
+    concat (hom C (D i) b) (Phi b h) (post first-leg) (post canonical)
+      (rev (hom C (D i) b) (post first-leg) (Phi b h) yoneda)
+      (ap (hom C (D i) q) (hom C (D i) b) first-leg canonical post compute-unit)
+
 #def postcompose-cocone-with-map
   ( I X Y : U)
   ( F : I → X)

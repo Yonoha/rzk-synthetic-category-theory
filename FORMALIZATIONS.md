@@ -198,6 +198,14 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   compatible Hom towers. The initial leg of the reflective colimit is
   cartesian under sequential descent, and restriction along it is an
   equivalence for targets local at every successor arrow.
+- [Local universality of the realised reflective sequence](src/categories/99l-local-universality-of-reflective-colimits.rzk.md)
+  computes cocones of realised spans as Hom pullbacks. The same
+  reflective sequence used for cartesian descent now has the local
+  mapping property for the initial leg of its sequential colimit.
+- [Locality of the reflective sequential colimit](src/categories/99m-locality-of-reflective-sequential-colimits.rzk.md)
+  compares the two realised interleaved sequences and proves that
+  the colimit apex is local when the right adjoints preserve the
+  sequential colimits. This gives the objectwise reflection property.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses

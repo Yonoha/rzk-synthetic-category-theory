@@ -453,26 +453,8 @@ agree with precomposition by the colimit legs.
     comp-is-segal C seg-C (S n) (first (first c)) b
       (\ t → second (first c) t (realised-sequence-stage n)) h
   :=
-    let J := realised-walking-sequence in
-    let D := realised-sequence-diagram C S u in
-    let q := first (first c) in
-    let i := realised-sequence-stage n in
-    let P := family-cocone J C D in
-    let rep := second (representing-element-family-cocone-colimit funext J C seg-C D c) in
-    let Phi : (z : C) → hom C q z → hom C (S n) z :=
-      \ z k t → first (rep z) k t i in
-    let e : first (rep q) (id-hom C q) = second (first c) :=
-      evid-yon C seg-C q P (is-covariant-family-cone-is-segal funext J C seg-C D) (second (first c)) in
-    let compute-unit := ap (P q) (hom C (S n) q) (first (rep q) (id-hom C q)) (second (first c))
-      (\ k t → k t i) e in
-    let first-leg := Phi q (id-hom C q) in
-    let canonical : hom C (S n) q := \ t → second (first c) t i in
-    let post : hom C (S n) q → hom C (S n) b := \ k → comp-is-segal C seg-C (S n) q b k h in
-    let yoneda := yon-evid-twice-pointwise C seg-C q (hom C (S n))
-      (is-covariant-representable-is-segal C seg-C (S n)) Phi b h in
-    concat (hom C (S n) b) (Phi b h) (post first-leg) (post canonical)
-      (rev (hom C (S n) b) (post first-leg) (Phi b h) yoneda)
-      (ap (hom C (S n) q) (hom C (S n) b) first-leg canonical post compute-unit)
+    colimit-representing-map-evaluates-at-leg funext realised-walking-sequence C seg-C
+      (realised-sequence-diagram C S u) c b h (realised-sequence-stage n)
 
 #def realised-sequence-initial-leg-universal-on-local-targets
   ( funext : FunExt)
