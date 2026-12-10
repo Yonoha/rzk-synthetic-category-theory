@@ -216,6 +216,14 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   with a cocartesian arrow. For a family of chosen lifts, it proves the
   corresponding pullback on maps from any test family to the four
   restrictions of the representables.
+- [Discrete reflection over a discrete base](src/categories/99p-discrete-reflection-of-pullbacks.rzk.md)
+  reflects each fiber using the given reflection over the base, then
+  proves that discrete reflection preserves pullbacks over that base.
+- [The pointwise restriction counit on representables](src/categories/99q-representable-restriction-counit.rzk.md)
+  identifies the discrete reflection of the upper two-arrow comma
+  type with the pullback of Hom over the lower comma type. The
+  comparison uses ordinary composition and the projection's
+  composition law.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
