@@ -161,6 +161,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   equivalence from the initial stage after base change. Given universe
   paths for the transition equivalences, it also constructs the
   descended family and identifies its total type.
+- [Base change and descent for homotopy pushouts](src/categories/99e-pushout-base-change-and-descent.rzk.md)
+  computes a pullback of a pushout cocone over a fixed base and identifies
+  the pushout of a cartesian span of families with the glued total type.
+  Given the universe paths and their transport laws, both coprojection
+  squares for the canonical projection are homotopy pullbacks.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
