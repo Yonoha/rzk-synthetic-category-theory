@@ -182,6 +182,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   indexing type. [Cartesian composition](src/categories/25-cartesian-and-cocartesian-composition.rzk.md)
   gives cancellation of a cartesian second edge and shows that isomorphisms
   in a Rezk total type are cartesian.
+- [Cartesian arrows and colimit descent in Artin gluing](src/categories/99i-descent-of-artin-gluing-colimits.rzk.md)
+  transfers colimit descent and interchange of pullbacks with colimits
+  to cartesian arrows. Over Rezk component types, the two projections
+  jointly detect colimit cocones, and the comparison to the arrow
+  category preserves colimits whenever the glued map does.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
