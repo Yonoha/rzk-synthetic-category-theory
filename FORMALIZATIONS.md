@@ -166,6 +166,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   the pushout of a cartesian span of families with the glued total type.
   Given the universe paths and their transport laws, both coprojection
   squares for the canonical projection are homotopy pullbacks.
+- [Artin gluing and adjunctions](src/categories/99f-artin-gluing-adjunctions.rzk.md)
+  computes the Hom type of a gluing and constructs the gluing adjunction
+  from two adjunctions and an invertible square. Its unit projects to
+  the two component units, and the projection mates are identities.
+  The gluing of Rezk types is Rezk.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
