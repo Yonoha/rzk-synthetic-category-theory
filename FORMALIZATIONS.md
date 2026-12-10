@@ -193,6 +193,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   at each finite stage and cartesianness of every transition. The
   span descent and interchange conditions are expressed in the
   arrow category and transferred to Artin gluing.
+- [Sequential descent for reflective colimits](src/categories/99k-reflective-sequential-colimits.rzk.md)
+  realises the walking sequence and identifies its cocones with
+  compatible Hom towers. The initial leg of the reflective colimit is
+  cartesian under sequential descent, and restriction along it is an
+  equivalence for targets local at every successor arrow.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
