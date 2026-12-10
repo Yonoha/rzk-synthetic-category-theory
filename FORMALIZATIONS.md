@@ -151,6 +151,10 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
 - [Descent of classifying maps](src/categories/34-descent-of-classifying-maps.rzk.md)
   extends a small classifying map along localization and verifies
   that the classified comparison is homotopy cartesian.
+- [Pushout steps for localization of presheaves](src/categories/99c-reflective-pushout-steps.rzk.md)
+  proves the local-target Hom comparison for Sattler–Wärn's pushout step
+  and its iteration. It also proves the factorization after applying the
+  right adjoint and the equivalence of compatible values in interleaved towers.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
