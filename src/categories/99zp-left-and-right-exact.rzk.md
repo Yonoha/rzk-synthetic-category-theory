@@ -64,8 +64,8 @@ Proposition 1.1.4.1.
         let image-zero := first exact z-A zero-A in
         ( (\ a init →
             let source-iso := iso-initial A seg-A z-A a (first zero-A) init in
-            is-initial-iso-is-initial extext B seg-B (F z-A) (F a) (first image-zero)
-              (ap-iso-segal-map z-A a source-iso))
+            first (is-zero-object-iso-is-zero-object extext B seg-B (F z-A) (F a) image-zero
+              (ap-iso-segal-map z-A a source-iso)))
         , second (second exact)))
     , (\ (preserve-initial , preserve-pushouts) →
         let preserve-zero : preserves-zero-objects-segal-map A B F := \ a zero-a →
@@ -85,8 +85,8 @@ Proposition 1.1.4.1.
         let image-zero := first exact z-A zero-A in
         ( (\ a final →
             let source-iso := iso-final A seg-A z-A a (second zero-A) final in
-            is-final-iso-is-final extext B seg-B (F z-A) (F a) (second image-zero)
-              (ap-iso-segal-map z-A a source-iso))
+            second (is-zero-object-iso-is-zero-object extext B seg-B (F z-A) (F a) image-zero
+              (ap-iso-segal-map z-A a source-iso)))
         , first (second exact)))
     , (\ (preserve-final , preserve-pullbacks) →
         let preserve-zero : preserves-zero-objects-segal-map A B F := \ a zero-a →
