@@ -187,6 +187,12 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   to cartesian arrows. Over Rezk component types, the two projections
   jointly detect colimit cocones, and the comparison to the arrow
   category preserves colimits whenever the glued map does.
+- [Cartesian arrows in a reflective pushout step](src/categories/99j-cartesian-reflective-steps.rzk.md)
+  proves that goodness is preserved by the span colimit and that the
+  step out of a good object is cartesian. Iteration gives goodness
+  at each finite stage and cartesianness of every transition. The
+  span descent and interchange conditions are expressed in the
+  arrow category and transferred to Artin gluing.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
