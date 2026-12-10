@@ -211,6 +211,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   identified square of values. For right families it computes the
   commutativity path at the representing point and deduces the
   pointwise pullback from the pullback on maps out of a representable.
+- [Yoneda squares of cocartesian arrows](src/categories/99o-yoneda-squares-of-cocartesian-arrows.rzk.md)
+  proves the pullback square of mapping types induced by precomposition
+  with a cocartesian arrow. For a family of chosen lifts, it proves the
+  corresponding pullback on maps from any test family to the four
+  restrictions of the representables.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
