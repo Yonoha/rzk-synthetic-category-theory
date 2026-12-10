@@ -206,6 +206,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   compares the two realised interleaved sequences and proves that
   the colimit apex is local when the right adjoints preserve the
   sequential colimits. This gives the objectwise reflection property.
+- [Yoneda evaluation of cartesian gluing arrows](src/categories/99n-yoneda-evaluation-of-artin-gluing.rzk.md)
+  transfers the representable pullback criterion to a coherently
+  identified square of values. For right families it computes the
+  commutativity path at the representing point and deduces the
+  pointwise pullback from the pullback on maps out of a representable.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
