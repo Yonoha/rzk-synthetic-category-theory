@@ -43,6 +43,24 @@ for cartesian arrows is the one used by
         (is-segal-total-type-is-inner B Q inner-Q) (\ t → p (base t)) boundary))
     , \ a → second inner-Q (p a))
 
+
+#def is-rezk-artin-gluing-over-domain
+  ( extext : ExtExt)
+  ( A B : U)
+  ( rezk-A : is-rezk A)
+  ( rezk-B : is-rezk B)
+  ( p : A → B)
+  : is-rezk (total-type A (artin-gluing-over-domain A B p))
+  :=
+    let P := artin-gluing-over-domain A B p in
+    let seg-B := first rezk-B in
+    let inner-P := is-inner-artin-gluing-over-domain extext A B (first rezk-A) seg-B p in
+    is-rezk-total-type-from-segal extext A P rezk-A (is-segal-total-type-is-inner A P inner-P)
+      (\ a →
+        let Q : B → U := \ b → hom B b (p a) in
+        is-rezk-total-type-from-segal extext B Q rezk-B (second inner-P a)
+          (\ b → is-rezk-is-discrete extext (Q b) (is-discrete-hom-is-segal B seg-B b (p a))))
+
 #def has-cocartesian-lifts-artin-gluing-over-domain
   ( extext : ExtExt)
   ( A B : U)

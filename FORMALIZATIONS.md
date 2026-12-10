@@ -176,6 +176,12 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   that an arrow is cartesian precisely when its underlying square is
   a representable pullback. The proof reduces the test for arbitrary
   arrows to source-fiber composition.
+- [Colimits in Artin gluing](src/categories/99h-colimits-in-artin-gluing.rzk.md)
+  constructs colimits by applying the gluing adjunction to a square
+  of diagonal functors. Both projections preserve colimits of the
+  indexing type. [Cartesian composition](src/categories/25-cartesian-and-cocartesian-composition.rzk.md)
+  gives cancellation of a cartesian second edge and shows that isomorphisms
+  in a Rezk total type are cartesian.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
