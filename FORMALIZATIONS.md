@@ -229,6 +229,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   computes the leg fibers at each shape point. The comparison has
   contractible fibers over the horn. The general Segal mapping test
   for the joins remains open here.
+- [Covariance of transport fibers](src/categories/99a-covariance-of-transport-fibers.rzk.md)
+  proves that maps between covariant families induce left fibrations on
+  total types. For the covariant triangle comparison, the constant-coefficient
+  leg has covariant fibers. Horizontal segments also give maps between the
+  fibers of the pushout comparison via their join description.
 - [Coherent cocartesian lifts over an interval](src/categories/69-coherent-cocartesian-lifts-over-an-interval.rzk.md)
   proves cancellation from a cocartesian first edge and composite, and
   constructs prefix-lift sections whose subarrows are cocartesian.
