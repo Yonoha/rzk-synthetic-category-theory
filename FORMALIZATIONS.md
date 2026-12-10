@@ -171,6 +171,11 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   from two adjunctions and an invertible square. Its unit projects to
   the two component units, and the projection mates are identities.
   The gluing of Rezk types is Rezk.
+- [Cartesian arrows of Artin gluing](src/categories/99g-cartesian-arrows-of-artin-gluing.rzk.md)
+  constructs cocartesian transport for the second projection and proves
+  that an arrow is cartesian precisely when its underlying square is
+  a representable pullback. The proof reduces the test for arbitrary
+  arrows to source-fiber composition.
 - [Localization of total spaces](src/categories/38-localization-of-total-spaces.rzk.md)
   proves the mapping universal property of the total-space localization
   at the cocartesian lifts of marked arrows. The proof uses
