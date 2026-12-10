@@ -8,6 +8,10 @@ transport is postcomposition. The two computations and the
 join criterion of §97 give a test for weak contractibility
 entirely in terms of this postcomposition fiber.
 
+The uniform pointwise tests have a counterexample in the standard
+bisimplicial-set interpretation, as explained in
+[§99b](99b-limit-of-pointwise-transport-tests.rzk.md).
+
 ```rzk
 #lang rzk-1
 

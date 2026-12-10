@@ -7,6 +7,10 @@ descent criterion in §96. Weak contractibility follows by
 testing discrete types, and existence of fillers follows from
 the pushout comparison on maps.
 
+The uniform pointwise tests have a counterexample in the standard
+bisimplicial-set interpretation, as explained in
+[§99b](99b-limit-of-pointwise-transport-tests.rzk.md).
+
 ```rzk
 #lang rzk-1
 

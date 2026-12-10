@@ -229,6 +229,14 @@ and [§13.4, Descent and Quillen's Theorem B](https://animarium.org/synthetic-ca
   computes the leg fibers at each shape point. The comparison has
   contractible fibers over the horn. The general Segal mapping test
   for the joins remains open here.
+- [Rezk horn comparisons for descent](src/categories/96-rezk-target-criteria-for-cocartesian-descent.rzk.md)
+  characterizes Rezkness of the cocartesian mapping totals by restriction
+  on maps from the two shape totals of covariant representables. It deduces
+  cartesian lifts and total-space localization, including classified descent,
+  from this comparison.
+- [A limitation of pointwise transport-fiber tests](src/categories/99b-limit-of-pointwise-transport-tests.rzk.md)
+  derives horn membership in Rzk under a pointwise test and a backward-arrow
+  hypothesis. It gives a bisimplicial-set counterexample to the uniform tests.
 - [Covariance of transport fibers](src/categories/99a-covariance-of-transport-fibers.rzk.md)
   proves that maps between covariant families induce left fibrations on
   total types. For the covariant triangle comparison, the constant-coefficient
