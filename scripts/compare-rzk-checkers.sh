@@ -15,6 +15,7 @@ postfix_loader=$(printenv RZK_POSTFIX_LOADER || true)
 postfix_libraries=$(printenv RZK_POSTFIX_LIBRARY_PATH || true)
 upstream_source=$(printenv RZK_POSTFIX_SOURCE || true)
 rstt_mode=$(printenv RZK_COMPARISON_RSTT_MODE || true)
+plain_limit=$(printenv RZK_COMPARISON_PLAIN_LIMIT_SECONDS || true)
 
 release_revision=fbd8b2676c1aeabdad4ec3fc4df8b0948218584a
 postfix_revision=575d5954fec92e539f05511b2c7c1c9c3bc1ddf1
@@ -51,6 +52,10 @@ case "$rstt_mode" in
   ""|warn|error) ;;
   *) fail "Additional RSTT mode must be warn or error" ;;
 esac
+if [[ -n $plain_limit ]]; then
+  [[ $plain_limit =~ ^[1-9][0-9]*$ ]] || fail "Plain check limit must be a positive whole number of seconds"
+  command -v timeout >/dev/null || fail "A plain check limit requires GNU timeout"
+fi
 require_pin "$formalizations" "$formalizations_revision"
 require_pin "$formalizations/dependencies/sHoTT" "$dependency_revision"
 require_pin "$shott" "$shott_revision"
@@ -66,51 +71,66 @@ done
 mkdir -p "$output"
 
 run_checker() {
-  local checker=$1
-  shift
+  local checker=$1 limit=$2
+  shift 2
+  local -a command
   if [[ $checker == release ]]; then
-    "$release" "$@"
+    command=("$release")
   elif [[ -n $postfix_loader ]]; then
-    "$postfix_loader" --library-path "$postfix_libraries" "$postfix" "$@"
+    command=("$postfix_loader" --library-path "$postfix_libraries" "$postfix")
   else
-    "$postfix" "$@"
+    command=("$postfix")
   fi
+  if [[ -n $limit ]]; then
+    command=(timeout --signal=TERM --kill-after=10s "${limit}s" "${command[@]}")
+  fi
+  "${command[@]}" "$@"
 }
 
 capture() {
-  local checker=$1 checkout=$2 destination=$3
-  shift 3
-  local status
-  if (cd "$checkout" && run_checker "$checker" "$@") > "$destination.stdout" 2> "$destination.stderr"; then
+  local checker=$1 checkout=$2 destination=$3 limit=$4
+  shift 4
+  local status started
+  started=$SECONDS
+  if (cd "$checkout" && run_checker "$checker" "$limit" "$@") > "$destination.stdout" 2> "$destination.stderr"; then
     status=0
   else
     status=$?
   fi
   printf '%s\n' "$status" > "$destination.exit"
+  printf '%s\n' "$((SECONDS - started))" > "$destination.seconds"
 }
 
 compare() {
   local checker=$1 corpus=$2 checkout=$3
   local destination="$output/$checker-$corpus"
-  capture "$checker" "$checkout" "$destination.plain" typecheck
-  capture "$checker" "$checkout" "$destination.json" typecheck --json
+  local status
+  capture "$checker" "$checkout" "$destination.plain" "$plain_limit" typecheck
+  status=$(< "$destination.plain.exit")
+  if [[ -n $plain_limit && ( $status == 124 || $status == 137 ) ]]; then
+    return
+  fi
+  capture "$checker" "$checkout" "$destination.json" "" typecheck --json
   if [[ -n $rstt_mode ]]; then
-    capture "$checker" "$checkout" "$destination.rstt-$rstt_mode" typecheck --rstt-safe="$rstt_mode" --json
+    capture "$checker" "$checkout" "$destination.rstt-$rstt_mode" "" typecheck --rstt-safe="$rstt_mode" --json
   fi
 }
 
 {
-  printf 'release_revision\t%s\npostfix_revision\t%s\n' "$release_revision" "$postfix_revision"
+  printf 'expected_release_source\t%s\nexpected_postfix_source\t%s\n' "$release_revision" "$postfix_revision"
   printf 'formalizations_revision\t%s\ndependency_revision\t%s\nshott_revision\t%s\n' \
     "$formalizations_revision" "$dependency_revision" "$shott_revision"
   printf 'formalizations_checkout\t%s\nshott_checkout\t%s\n' "$formalizations" "$shott"
   printf 'postfix_loader\t%s\npostfix_library_path\t%s\n' "$postfix_loader" "$postfix_libraries"
   printf 'release_version\t%s\npostfix_version\t%s\n' \
-    "$(run_checker release version)" "$(run_checker postfix version)"
+    "$(run_checker release "" version)" "$(run_checker postfix "" version)"
   printf 'plain_flags\ttypecheck\njson_flags\ttypecheck --json\nrstt_mode\t%s\n' "$rstt_mode"
+  printf 'plain_limit_seconds\t%s\n' "$plain_limit"
   uname -srm
   sha256sum "$release" "$postfix"
 } > "$output/metadata.txt"
+run_checker release "" version --json > "$output/release-version.json"
+run_checker postfix "" version --json > "$output/postfix-version.json"
 
 compare release formalizations "$formalizations" &
 release_formalizations_pid=$!
@@ -131,7 +151,7 @@ if [[ -n $upstream_source ]]; then
     path="rzk/test/typecheck/cases/$name.rzk"
     git -C "$upstream_source" show "$postfix_revision:$path" > "$output/controls/$name.rzk"
     for checker in release postfix; do
-      capture "$checker" "$output/controls" "$output/controls/$checker-$name" typecheck --json "$name.rzk"
+      capture "$checker" "$output/controls" "$output/controls/$checker-$name" "" typecheck --json "$name.rzk"
     done
   done
 fi
@@ -147,7 +167,7 @@ output = Path(sys.argv[1])
 def diagnostics(path):
     try:
         data = json.loads(path.read_text())
-    except json.JSONDecodeError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return None
     return data if isinstance(data, list) else None
 
@@ -158,21 +178,31 @@ for checker in ("release", "postfix"):
         key = f"{checker}-{corpus}"
         diag = diagnostics(output / f"{key}.json.stdout")
         trace = (output / f"{key}.plain.stderr").read_text().splitlines()
+        stdout = (output / f"{key}.plain.stdout").read_text().splitlines()
         plain = int((output / f"{key}.plain.exit").read_text())
-        structured = int((output / f"{key}.json.exit").read_text())
+        duration = int((output / f"{key}.plain.seconds").read_text())
+        json_exit = output / f"{key}.json.exit"
+        structured = int(json_exit.read_text()) if json_exit.exists() else None
         errors = [entry for entry in diag or [] if entry["severity"] == "error"]
+        notices = [line for line in trace if line.startswith("Warning: ")]
         matrix[key] = {
             "plain_exit": plain,
+            "plain_elapsed_seconds": duration,
             "json_exit": structured,
-            "checked_modules": [line.removeprefix("Checking module from ") for line in trace
+            "modules_entered": [line.removeprefix("Checking module from ") for line in trace
                                 if line.startswith("Checking module from ")],
             "diagnostics_available": diag is not None,
-            "first_error": errors[0] if errors else None,
-            "errors": errors,
-            "warnings": [entry for entry in diag or [] if entry["severity"] == "warning"],
+            "first_structured_error": errors[0] if errors else None,
+            "structured_errors": errors,
+            "structured_warnings": [entry for entry in diag or [] if entry["severity"] == "warning"],
+            "plain_stderr_warnings": notices,
+            "plain_stdout_warnings": [line for line in stdout if line.startswith("Warning: ")],
         }
-        print(f"{key}: exit {plain}, modules {len(matrix[key]['checked_modules'])}, "
-              f"errors {len(errors)}, warnings {len(matrix[key]['warnings'])}")
+        record = matrix[key]
+        summary = (f"{len(errors)} structured errors, {len(record['structured_warnings'])} structured warnings"
+                   if diag is not None else "structured diagnostics unavailable")
+        print(f"{key}: exit {plain}, entered {len(record['modules_entered'])} modules, "
+              f"{len(notices)} plain stderr warnings, {summary}")
 
 controls = {}
 for status in sorted((output / "controls").glob("*.exit")):
