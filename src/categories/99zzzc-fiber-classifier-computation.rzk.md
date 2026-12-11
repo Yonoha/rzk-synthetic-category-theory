@@ -1,7 +1,7 @@
 # The actual representable fiber classifier by absorption
 
-For an actual supplied fiber square, the representable classifier of a
-test arrow has the usual composite with the supplied fiber leg as its
+For a specified commutative square with a zero corner, the representable
+classifier of a test arrow has the usual composite with the supplied fiber leg as its
 first coordinate. Its path coordinate is given by the actual Segal
 associator, whiskering the supplied nullhomotopy, and canonical
 precomposition absorption. See Cnossen, Definitions 1.3.13 and 4.1.5
@@ -36,9 +36,7 @@ and Theorem 4.2.2.
 #variable i : hom A k x
 #variable f : hom A x y
 #variable null : comp-is-segal A seg-A k x y i f = zero-morphism A seg-A z zero-z k y
-#variable universal : is-fiber-square-with-zero-object extext A seg-A k x z y zero-z i f null
-
-#def equiv-hom-fiber-computation-by-absorption uses (extext A seg-A k x z y zero-z i f null universal)
+#def classify-hom-of-zero-square-by-absorption uses (extext A seg-A k x z y zero-z i f null)
   ( t : A)
   ( h : hom A t k)
   : let W := hom A t y in
@@ -48,7 +46,7 @@ and Theorem 4.2.2.
     let zero-ky := zero-morphism A seg-A z zero-z k y in
     let zero-ty := zero-morphism A seg-A z zero-z t y in
     let composite := comp-is-segal A seg-A k x y i f in
-    first (equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal t) h =
+    classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null t h =
       (u , triple-concat W (post u) (pre composite) (pre zero-ky) zero-ty
         (associative-is-segal extext A seg-A t k x y h i f)
         (ap (hom A k y) W composite zero-ky pre null)
@@ -108,10 +106,29 @@ and Theorem 4.2.2.
           (concat W l2 l3 zero-ty bottom actual-back) absorption
           (concat-eq-right W l2 l3 zero-ty bottom actual-back factor compare-back))) in
     let F := fib D W post zero-ty in
-    let initial := first (equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal t) h in
+    let initial := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null t h in
     concat F initial (u , moved) (u , normal)
       (transport-fiber-over-target-computation S D W target post v center back u cone-path)
       (ap (l0 = zero-ty) F moved normal (\ q → (u , q)) paths)
+
+#variable universal : is-fiber-square-with-zero-object extext A seg-A k x z y zero-z i f null
+
+#def equiv-hom-fiber-computation-by-absorption uses (extext A seg-A k x z y zero-z i f null universal)
+  ( t : A)
+  ( h : hom A t k)
+  : let W := hom A t y in
+    let post := postcomp-is-segal A seg-A x y f t in
+    let pre := comp-is-segal A seg-A t k y h in
+    let u := comp-is-segal A seg-A t k x h i in
+    let zero-ky := zero-morphism A seg-A z zero-z k y in
+    let zero-ty := zero-morphism A seg-A z zero-z t y in
+    let composite := comp-is-segal A seg-A k x y i f in
+    first (equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal t) h =
+      (u , triple-concat W (post u) (pre composite) (pre zero-ky) zero-ty
+        (associative-is-segal extext A seg-A t k x y h i f)
+        (ap (hom A k y) W composite zero-ky pre null)
+        (precompose-zero-morphism extext A seg-A z zero-z t k y h))
+  := classify-hom-of-zero-square-by-absorption t h
 
 #end compute-representable-fiber-classifier
 ```

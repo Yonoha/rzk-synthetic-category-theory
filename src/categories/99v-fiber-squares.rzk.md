@@ -86,6 +86,54 @@ and Higher Algebra*, Definition 4.1.5.
     has-pullback-hom-mapping-property extext A seg-A k x z y
       i (first (second zero-z k)) f (first (first zero-z y)) nullhomotopy
 
+#def fiber-square-cone-contraction
+  uses (A seg-A x z y zero-z f)
+  ( t : A)
+  : Equiv (pullback-hom-cones A seg-A x z y f (first (first zero-z y)) t)
+      (fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+        (zero-morphism A seg-A z zero-z t y))
+  :=
+    let from-zero : hom A z y := first (first zero-z y) in
+    let fiber-over : hom A t z → U := \ v →
+      fib (hom A t x) (hom A t y)
+        (postcomp-is-segal A seg-A x y f t)
+        (comp-is-segal A seg-A t z y v from-zero) in
+    equiv-center-fiber-total-type-is-contr-base (hom A t z) (second zero-z t) fiber-over
+
+#def classify-hom-of-zero-square
+  uses (extext A seg-A k x z y zero-z i f nullhomotopy)
+  ( t : A)
+  ( h : hom A t k)
+  : fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+      (zero-morphism A seg-A z zero-z t y)
+  :=
+    first (fiber-square-cone-contraction t)
+      (restrict-hom-to-pullback-cone extext A seg-A k x z y
+        i (first (second zero-z k)) f (first (first zero-z y)) nullhomotopy t h)
+
+#def iff-fiber-square-and-classifier-equiv
+  uses (extext A seg-A k x z y zero-z i f nullhomotopy)
+  : product
+      (is-fiber-square-with-zero-object →
+        (t : A) → is-equiv (hom A t k)
+          (fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+            (zero-morphism A seg-A z zero-z t y)) (classify-hom-of-zero-square t))
+      (((t : A) → is-equiv (hom A t k)
+          (fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+            (zero-morphism A seg-A z zero-z t y)) (classify-hom-of-zero-square t)) →
+        is-fiber-square-with-zero-object)
+  :=
+    let out := first (first zero-z y) in
+    let to-zero := first (second zero-z k) in
+    let H := \ (t : A) → hom A t k in
+    let Cone := \ (t : A) → pullback-hom-cones A seg-A x z y f out t in
+    let Fiber := \ (t : A) → fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+      (zero-morphism A seg-A z zero-z t y) in
+    let res := restrict-hom-to-pullback-cone extext A seg-A k x z y i to-zero f out nullhomotopy in
+    let E := fiber-square-cone-contraction in
+    ( (\ square t → is-equiv-comp (H t) (Cone t) (Fiber t) (res t) (square t) (first (E t)) (second (E t)))
+    , (\ equiv t → is-equiv-right-factor (H t) (Cone t) (Fiber t) (res t) (first (E t)) (second (E t)) (equiv t)))
+
 #def equiv-hom-fiber-is-fiber-square
   uses (extext A seg-A k x z y zero-z i f nullhomotopy)
   ( is-fiber-square : is-fiber-square-with-zero-object)
@@ -95,19 +143,7 @@ and Higher Algebra*, Definition 4.1.5.
         (\ u → comp-is-segal A seg-A t x y u f)
         (zero-morphism A seg-A z zero-z t y))
   :=
-    let from-zero : hom A z y := first (first zero-z y) in
-    let fiber-over : hom A t z → U := \ v →
-      fib (hom A t x) (hom A t y)
-        (\ u → comp-is-segal A seg-A t x y u f)
-        (comp-is-segal A seg-A t z y v from-zero) in
-    equiv-comp
-      (hom A t k)
-      (pullback-hom-cones A seg-A x z y f from-zero t)
-      (fiber-over (first (second zero-z t)))
-      ( restrict-hom-to-pullback-cone extext A seg-A k x z y
-          i (first (second zero-z k)) f from-zero nullhomotopy t
-      , is-fiber-square t)
-      (equiv-center-fiber-total-type-is-contr-base (hom A t z) (second zero-z t) fiber-over)
+    (classify-hom-of-zero-square t , first iff-fiber-square-and-classifier-equiv is-fiber-square t)
 
 #end fiber-square
 ```
