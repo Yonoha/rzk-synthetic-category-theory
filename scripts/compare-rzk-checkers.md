@@ -72,3 +72,16 @@ test "${#files[@]}" -eq 114 || exit 2
 The expensive declaration in that prefix is `is-contr-inner-horn-fillers-from-lifted-diagonals`. The next expensive declaration in the full corpus is `is-contr-inner-horn-fillers-if-diagonal-chart-evaluation-has-sections`. Its direct consumer is `is-equiv-restrict-to-horn-if-diagonal-chart-evaluation-has-sections` in the same module. [First declaration](https://github.com/higher-category-formalization/rzk-formalizations/blob/d171b847b3e968dcc04bd3b42903b78b03f4ca1d/src/categories/85-inner-horn-fillers-from-lifted-diagonals.rzk.md#L163) · [Second declaration and its consumer](https://github.com/higher-category-formalization/rzk-formalizations/blob/d171b847b3e968dcc04bd3b42903b78b03f4ca1d/src/categories/86-diagonal-charts-for-inner-horn-fillers.rzk.md#L188-L226)
 
 Both optimized builds accepted the 114-module prefix with byte-identical output. The matched release took 39 seconds and postfix took 215 seconds. Keep CI on v0.11.4 while profiling the slowdown and validating a corrected optimized release on both full corpora. [Performance follow-up](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/760)
+
+## Explicit retraction law
+
+The postfix checker accepts the original proof through the pointwise retraction, the extension retraction, and the definition of the map back to the horn fillers. The slow portion follows those steps and contains the retraction equation and final contractibility argument. The revised proof states how evaluating the forward map agrees with the forward map of the extension retraction. It applies the retraction to that equation and composes with the extension retraction's law.
+
+To check the revised proof, run the optimized postfix and matched release binaries from this checkout after initializing the pinned `dependencies/sHoTT` submodule. Both commands use the default `rzk.yaml` module order.
+
+```sh
+/path/to/postfix/rzk typecheck
+/path/to/release/rzk typecheck
+```
+
+The published v0.11.4 binary passed all 243 modules on the revised proof in 87 seconds. Its default stdout and stderr matched the original corpus run byte for byte. The focused optimized postfix run used the original 114-module prefix followed by module 115 through the revised declaration, and passed in 343 seconds with `+RTS -N2 -RTS`. The prefix runtime includes concurrent verification jobs.

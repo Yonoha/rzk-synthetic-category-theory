@@ -205,8 +205,14 @@ evaluation agrees strictly with the original horn data.
               (ap (P (base p)) S (e (j x)) x g (law x))))) in
     let r := is-retract-of-extensions-are-retract-of extext (2 × 2) Δ² (\ p → Λ p) Q Q' R boundary in
     let back : K → X := \ k → first (second r) (evaluate-diagonal-image-field k) in
-    is-contr-is-retract-of-is-contr X K
-      (diagonal-image-field-of-horn-filler , (back , second (second r))) is-contr-diagonal-image-fields
+    let to : X → K := diagonal-image-field-of-horn-filler in
+    let comparison : (x : X) → evaluate-diagonal-image-field (to x) = first r x := \ x → refl in
+    let forward-back : (x : X) → back (to x) = x := \ x →
+      concat X (back (to x)) (first (second r) (first r x)) x
+        (ap horn-fillers-restricted-to-diagonal-charts X (evaluate-diagonal-image-field (to x))
+          (first r x) (first (second r)) (comparison x))
+        (second (second r) x) in
+    is-contr-is-retract-of-is-contr X K (to , (back , forward-back)) is-contr-diagonal-image-fields
 
 #end diagonal-chart-images
 
