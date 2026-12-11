@@ -47,10 +47,11 @@ See Riehl–Shulman §9 and Cnossen Definition 1.3.13 and Theorem 4.2.2.
         at-top at-left q p
         (rev (post u = target left) (concat W (post u) (post top) (target left) R p) path cancel))
 
-#def pullback-square-from-test-equivalence-with-actual-legs
+#def test-equivalence-agrees-with-actual-pullback-classifier
   uses (funext extext A seg-A k x z y top left right bottom E at-top at-left)
-  : Σ (p : comp-is-segal A seg-A k x y top right = comp-is-segal A seg-A k z y left bottom) ,
-      has-pullback-hom-mapping-property extext A seg-A k x z y top left right bottom p
+  : let p := first pullback-test-equivalence-identity-data in
+    (t : A) → (h : hom A t k) →
+    first (E t) h = restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom p t h
   :=
     let (p , computed) := pullback-test-equivalence-identity-data in
     let Cone := pullback-hom-cones A seg-A x z y right bottom in
@@ -62,15 +63,26 @@ See Riehl–Shulman §9 and Cnossen Definition 1.3.13 and Theorem 4.2.2.
       (rev (Cone k) (restrict k id) chosen
         (restrict-hom-to-pullback-cone-at-identity extext A seg-A k x z y top left right bottom p)) in
     let contr := is-contravariant-pullback-hom-cones funext extext A seg-A x z y right bottom in
-    let homotopic := \ (t : A) (h : hom A t k) →
+    \ (t : A) (h : hom A t k) →
       let transport-cone := \ (d : Cone k) → contra-yon A seg-A k Cone contr d t h in
       let start := transport-cone (map k id) in
       let target-value := transport-cone (restrict k id) in
       triple-concat (Cone t) (map t h) start target-value (restrict t h)
         (rev (Cone t) start (map t h) (contra-yon-evid-twice-pointwise A seg-A k Cone contr map t h))
         (ap (Cone k) (Cone t) (map k id) (restrict k id) transport-cone agrees)
-        (contra-yon-evid-twice-pointwise A seg-A k Cone contr restrict t h) in
-    (p , \ (t : A) → is-equiv-rev-homotopy (hom A t k) (Cone t) (map t) (restrict t) (homotopic t) (second (E t)))
+        (contra-yon-evid-twice-pointwise A seg-A k Cone contr restrict t h)
+
+#def pullback-square-from-test-equivalence-with-actual-legs
+  uses (funext extext A seg-A k x z y top left right bottom E at-top at-left)
+  : Σ (p : comp-is-segal A seg-A k x y top right = comp-is-segal A seg-A k z y left bottom) ,
+      has-pullback-hom-mapping-property extext A seg-A k x z y top left right bottom p
+  :=
+    let p := first pullback-test-equivalence-identity-data in
+    let Cone := pullback-hom-cones A seg-A x z y right bottom in
+    let restrict := restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom p in
+    ( p , \ (t : A) →
+      is-equiv-rev-homotopy (hom A t k) (Cone t) (first (E t)) (restrict t)
+        (test-equivalence-agrees-with-actual-pullback-classifier t) (second (E t)))
 
 #end recognition
 ```

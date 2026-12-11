@@ -314,6 +314,34 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
     \ c c' p → first (inv-equiv (c = c') (first E c = first E c')
       (equiv-ap-is-equiv Cone (zero = zero) (first E) (second E) c c')) p
 
+#def chosen-loop-span-test-identity-marks uses (extext A seg-A z zero-z fibers x y w f g)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    let c := first (first (actual-loop-span-test-equivalence (O x))) (id-hom A (O x)) in
+    product (first (second c) = omega-f) (first c = omega-g)
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    let tests := actual-loop-span-test-equivalence in
+    let id := id-hom A (O x) in
+    let top := first (second (tests (O x))) id in
+    let left := second (second (tests (O x))) id in
+    let c := first (first (tests (O x))) id in
+    ( concat (hom A (O x) (O y)) (first (second c)) (comp-is-segal A seg-A (O x) (O x) (O y) id omega-f) omega-f top
+        (id-comp-is-segal A seg-A (O x) (O y) omega-f)
+    , concat (hom A (O x) (O w)) (first c) (comp-is-segal A seg-A (O x) (O x) (O w) id omega-g) omega-g left
+        (id-comp-is-segal A seg-A (O x) (O w) omega-g))
+
 #variable funext : FunExt
 
 #def actual-chosen-loop-span-pullback uses (funext extext A seg-A z zero-z fibers x y w f g)
@@ -336,16 +364,72 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
     let omega-f := ap-hom A A O x y f in
     let omega-g := ap-hom A A O x w g in
     let tests := actual-loop-span-test-equivalence in
-    let id := id-hom A (O x) in
-    let top := first (second (tests (O x))) id in
-    let left := second (second (tests (O x))) id in
-    let c := first (first (tests (O x))) id in
+    let (top , left) := chosen-loop-span-test-identity-marks in
     pullback-square-from-test-equivalence-with-actual-legs funext extext A seg-A (O x) (O y) (O w) a
-      omega-f omega-g dy dw (\ (v : A) → first (tests v))
-      (concat (hom A (O x) (O y)) (first (second c)) (comp-is-segal A seg-A (O x) (O x) (O y) id omega-f) omega-f top
-        (id-comp-is-segal A seg-A (O x) (O y) omega-f))
-      (concat (hom A (O x) (O w)) (first c) (comp-is-segal A seg-A (O x) (O x) (O w) id omega-g) omega-g left
-        (id-comp-is-segal A seg-A (O x) (O w) omega-g))
+      omega-f omega-g dy dw (\ (v : A) → first (tests v)) top left
+
+#def actual-chosen-loop-span-pullback-classifier-comparison
+  uses (funext extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    (h : hom A t (O x)) →
+    first (first (actual-loop-span-test-equivalence t)) h =
+    restrict-hom-to-pullback-cone extext A seg-A (O x) (O y) (O w) a omega-f omega-g dy dw
+      (first actual-chosen-loop-span-pullback) t h
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    let tests := actual-loop-span-test-equivalence in
+    let (top , left) := chosen-loop-span-test-identity-marks in
+    test-equivalence-agrees-with-actual-pullback-classifier funext extext A seg-A (O x) (O y) (O w) a
+      omega-f omega-g dy dw (\ (v : A) → first (tests v)) top left t
+
+#def actual-chosen-loop-span-pullback-classifier-source-loop
+  uses (funext extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    (h : hom A t (O x)) →
+    first (equiv-actual-loop-span-test-cones-to-source-loop t)
+      (restrict-hom-to-pullback-cone extext A seg-A (O x) (O y) (O w) a omega-f omega-g dy dw
+        (first actual-chosen-loop-span-pullback) t h) =
+    first (equiv-hom-to-chosen-loop-path-at-test t x) h
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let omega-f := ap-hom A A O x y f in
+    let omega-g := ap-hom A A O x w g in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let zero := zero-morphism A seg-A z zero-z t x in
+    let decoder := first (equiv-actual-loop-span-test-cones-to-source-loop t) in
+    \ h →
+      let c := first (first (actual-loop-span-test-equivalence t)) h in
+      let run := restrict-hom-to-pullback-cone extext A seg-A (O x) (O y) (O w) a omega-f omega-g dy dw
+        (first actual-chosen-loop-span-pullback) t h in
+      let l := first (equiv-hom-to-chosen-loop-path-at-test t x) h in
+      let agrees := actual-chosen-loop-span-pullback-classifier-comparison t h in
+      concat (zero = zero) (decoder run) (decoder c) l
+        (ap Cone (zero = zero) run c decoder (rev Cone c run agrees))
+        (actual-loop-span-test-equivalence-source-loop t h)
 
 #end chosen-loop-span
 ```
