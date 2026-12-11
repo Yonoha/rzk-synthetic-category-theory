@@ -5,8 +5,8 @@ agrees with their two absorptions and the actual Segal associator.
 The path calculation uses initiality for the two contracted paths
 and the Segal pentagon for their whiskering. Canonical absorption
 also respects paths of the postcomposing arrow. See Riehl–Shulman
-Proposition 5.9, Cnossen Definitions 4.1.2 and 4.1.5 and Theorem 4.2.2,
-and HoTT Book §2.7.
+Proposition 5.9, Cnossen Definition 4.1.1 and Theorem 4.2.2,
+and HoTT Book §§2.1–2.2 and Lemma 2.4.3.
 
 ```rzk
 #lang rzk-1
