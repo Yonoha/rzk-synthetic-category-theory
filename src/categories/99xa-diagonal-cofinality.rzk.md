@@ -18,7 +18,7 @@ For the diagonal sending an object of `C` to its constant `I`-diagram, the comma
       ( constant I C)
 ```
 
-A final object of `C` gives a final constant diagram. The point functor selecting the final object and its composite with the diagonal are final, so cancellation proves finality of the diagonal. This gives weak contractibility of each cocone type for arbitrary `I`. [HTT Remark 5.3.1.17](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=405)
+A final object of `C` gives a final constant diagram. The point functor selecting the final object and its composite with the diagonal are final, so cancellation proves finality of the diagonal. This gives weak contractibility of each cocone type for arbitrary `I`. [HTT Remark 5.3.1.17](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=404)
 
 ```rzk
 #def is-final-diagonal-has-final-object
