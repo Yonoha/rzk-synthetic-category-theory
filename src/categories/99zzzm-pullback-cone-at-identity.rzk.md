@@ -45,9 +45,19 @@ Riehl–Shulman, Propositions 5.8–5.9, and HoTT Book, §2.7.
 #variable square : comp-is-segal A seg-A k x y top right =
   comp-is-segal A seg-A k z y left bottom
 
-#def restrict-hom-to-pullback-cone-at-identity uses (extext A seg-A k x z y top left right bottom square)
-  : restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom square k (id-hom A k) =
-    (left , (top , square))
+#def restrict-hom-to-pullback-cone-at-identity-commutes
+  uses (extext A seg-A k x z y top left right bottom square)
+  : let W := hom A k y in
+    let post := postcomp-is-segal A seg-A x y right k in
+    let target := postcomp-is-segal A seg-A z y bottom k in
+    let id := id-hom A k in
+    let u := comp-is-segal A seg-A k k x id top in
+    let v := comp-is-segal A seg-A k k z id left in
+    let data := restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom square k id in
+    let R := ap (hom A k x) W u top post (id-comp-is-segal A seg-A k x top) in
+    let L := ap (hom A k z) W v left target (id-comp-is-segal A seg-A k z left) in
+    concat W (post u) (target v) (target left) (second (second data)) L =
+      concat W (post u) (post top) (target left) R square
   :=
     let D := hom A k x in
     let S := hom A k z in
@@ -84,7 +94,7 @@ Riehl–Shulman, Propositions 5.8–5.9, and HoTT Book, §2.7.
     let tail := concat W (pre c) (pre d) b whiskered back in
     let raw-L := concat W a b d raw L in
     let quad := quadruple-concat W a (pre c) (pre d) b d assoc-R whiskered back L in
-    let normalized := quintuple-concat (a = d) raw-L
+    quintuple-concat (a = d) raw-L
       (concat W a (pre c) d assoc-R (concat W (pre c) b d tail L)) quad
       (triple-concat W a (pre c) (pre d) d assoc-R whiskered (units d))
       (triple-concat W a (pre c) c d assoc-R (units c) square)
@@ -112,8 +122,25 @@ Riehl–Shulman, Propositions 5.8–5.9, and HoTT Book, §2.7.
         (concat W a c d (concat W a (pre c) c assoc-R (units c)) square)
         (concat W a c d R square)
         (rev-associative-concat W a (pre c) c d assoc-R (units c) square)
-        (concat-eq-left W a c d (concat W a (pre c) c assoc-R (units c)) R triangle-R square)) in
-    path-in-homotopy-pullback-from-leg-paths D S W post target u top v left p q raw square normalized
+        (concat-eq-left W a c d (concat W a (pre c) c assoc-R (units c)) R triangle-R square))
+
+#def restrict-hom-to-pullback-cone-at-identity uses (extext A seg-A k x z y top left right bottom square)
+  : restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom square k (id-hom A k) =
+    (left , (top , square))
+  :=
+    let D := hom A k x in
+    let S := hom A k z in
+    let W := hom A k y in
+    let post := postcomp-is-segal A seg-A x y right k in
+    let target := postcomp-is-segal A seg-A z y bottom k in
+    let id := id-hom A k in
+    let u := comp-is-segal A seg-A k k x id top in
+    let v := comp-is-segal A seg-A k k z id left in
+    let p := id-comp-is-segal A seg-A k x top in
+    let q := id-comp-is-segal A seg-A k z left in
+    let data := restrict-hom-to-pullback-cone extext A seg-A k x z y top left right bottom square k id in
+    path-in-homotopy-pullback-from-leg-paths D S W post target u top v left p q
+      (second (second data)) square restrict-hom-to-pullback-cone-at-identity-commutes
 
 #end pullback-identity
 ```
