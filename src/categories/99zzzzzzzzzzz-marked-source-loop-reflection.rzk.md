@@ -3,9 +3,9 @@
 A path between the decoded source loops determines a path between the
 full actual test cones. To identify their marked identity data, the
 two projected paths must also compose with the later markings to give
-the earlier markings. These equations supply the dependent part of the
-path of marked data, and decoding the markings recovers the actual
-commutation paths. See Cnossen, Definition 1.3.13 and Theorem 4.2.2,
+the earlier markings. These equations characterize whether the specified
+cone path lifts to marked data. Decoding the markings recovers the
+actual commutation paths. See Cnossen, Definition 1.3.13 and Theorem 4.2.2,
 and HoTT Book, §§2.7 and 4.7.
 
 ```rzk
@@ -34,19 +34,25 @@ and HoTT Book, §§2.7 and 4.7.
     (concat L (top-leg c) (top-leg d) top (ap C L c d top-leg p) (first b) = first a)
     (concat R (left-leg c) (left-leg d) left (ap C R c d left-leg p) (second b) = second a)
 
-#def eq-marked-cones-from-coherent-leg-projections uses (C L R top-leg left-leg top left)
+#def lift-marked-cone-path-from-coherent-leg-projections uses (C L R top-leg left-leg top left)
   ( c d : C)
   ( a : cone-leg-markings c)
   ( b : cone-leg-markings d)
   ( p : c = d)
   ( markings : cone-marking-coherences c d a b p)
-  : (c , a) =_{Σ (v : C) , cone-leg-markings v} (d , b)
+  : let M := cone-leg-markings in
+    Σ (q : (c , a) =_{Σ (v : C) , M v} (d , b)) ,
+      first-path-Σ C M (c , a) (d , b) q = p
   :=
     let M := cone-leg-markings in
     let Goal := \ (v : C) (q : c = v) →
       (m : M v) → (r : cone-marking-coherences c v a m q) →
-      (c , a) =_{Σ (w : C) , M w} (v , m) in
-    let Base := \ (m : M c) (r : cone-marking-coherences c c a m refl) →
+      Σ (e : (c , a) =_{Σ (w : C) , M w} (v , m)) ,
+        first-path-Σ C M (c , a) (v , m) e = q in
+    let Base : (m : M c) → (r : cone-marking-coherences c c a m refl) →
+      Σ (e : (c , a) =_{Σ (w : C) , M w} (c , m)) ,
+        first-path-Σ C M (c , a) (c , m) e = refl :=
+      \ m r →
       let L' := top-leg c = top in
       let R' := left-leg c = left in
       let u := concat L (top-leg c) (top-leg c) top refl (first m) in
@@ -55,9 +61,32 @@ and HoTT Book, §§2.7 and 4.7.
         (rev L' u (first a) (first r)) (left-unit-concat L (top-leg c) top (first m)) in
       let at-left := concat R' (second a) v (second m)
         (rev R' v (second a) (second r)) (left-unit-concat R (left-leg c) left (second m)) in
-      eq-pair C M (c , a) (c , m)
-        (refl , path-product L' R' (first a) (first m) (second a) (second m) at-top at-left) in
+      let e := path-product L' R' (first a) (first m) (second a) (second m) at-top at-left in
+      ( eq-pair C M (c , a) (c , m) (refl , e)
+      , first-path-Σ-eq-pair C M (c , a) (c , m) (refl , e)) in
     ind-path C c Goal Base d p b markings
+
+#def coherent-leg-projections-from-lifted-marked-cone-path
+  uses (C L R top-leg left-leg top left)
+  ( c d : C)
+  ( a : cone-leg-markings c)
+  ( b : cone-leg-markings d)
+  ( p : c = d)
+  ( q : (c , a) =_{Σ (v : C) , cone-leg-markings v} (d , b))
+  ( over : first-path-Σ C cone-leg-markings (c , a) (d , b) q = p)
+  : cone-marking-coherences c d a b p
+  :=
+    let M := cone-leg-markings in
+    let Total := Σ (v : C) , M v in
+    let start : Total := (c , a) in
+    let finish : Total := (d , b) in
+    let Coast := \ (u : Total) (e : start = u) →
+      cone-marking-coherences c (first u) a (second u) (first-path-Σ C M start u e) in
+    let projected := ind-path Total start Coast
+      (left-unit-concat L (top-leg c) top (first a) ,
+        left-unit-concat R (left-leg c) left (second a)) finish q in
+    transport (c = d) (cone-marking-coherences c d a b)
+      (first-path-Σ C M start finish q) p over projected
 
 #end marked-cone-equality
 
@@ -113,8 +142,9 @@ and HoTT Book, §§2.7 and 4.7.
     \ p q e marks →
       let c := first (M p) in
       let d := first (M q) in
-      let eq := eq-marked-cones-from-coherent-leg-projections Cone L R (\ l → first (second l)) (\ l → first l)
-        u v c d (second (M p)) (second (M q)) (reflect c d e) marks in
+      let eq := first (lift-marked-cone-path-from-coherent-leg-projections Cone L R
+        (\ l → first (second l)) (\ l → first l) u v c d
+        (second (M p)) (second (M q)) (reflect c d e) marks) in
       eq-square-path-of-eq-actual-marked-pullback-identity-cones extext A seg-A k (O y) (O w) a u v dy dw p q eq
 
 #end actual-loop-span-square-reflection
