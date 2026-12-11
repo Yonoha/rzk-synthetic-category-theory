@@ -2,9 +2,10 @@
 
 Pulling back a representable fiber witness along a test arrow uses
 the Segal associator, whiskering the given witness, and precomposition
-absorption on its canonical target zero. The actual supplied fiber
-classifier commutes with this operation. See Cnossen, Definitions
-1.3.13 and 4.1.5 and Theorem 4.2.2.
+absorption on its canonical target zero. The actual classifier of a
+zero-corner square commutes with this operation. Its value at the
+identity therefore determines the full comparison at every test
+arrow. See Cnossen, Definitions 1.3.13 and 4.1.5 and Theorem 4.2.2.
 
 ```rzk
 #lang rzk-1
@@ -62,16 +63,14 @@ classifier commutes with this operation. See Cnossen, Definitions
 #variable k : A
 #variable i : hom A k x
 #variable null : comp-is-segal A seg-A k x y i f = zero-morphism A seg-A z zero-z k y
-#variable universal : is-fiber-square-with-zero-object extext A seg-A k x z y zero-z i f null
-
-#def equiv-hom-fiber-precomposition uses (extext A seg-A z x y zero-z f k i null universal)
+#def classify-hom-of-zero-square-precomposition uses (extext A seg-A z x y zero-z f k i null)
   ( s t : A)
   ( g : hom A s t)
   ( h : hom A t k)
   : let hg := comp-is-segal A seg-A s t k g h in
-    let E-s := equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal s in
-    let E-t := equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal t in
-    first E-s hg = precompose-representable-fiber-data s t g (first E-t h)
+    let classify-s := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null s in
+    let classify-t := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null t in
+    classify-s hg = precompose-representable-fiber-data s t g (classify-t h)
   :=
     let W := hom A s y in
     let V := hom A t y in
@@ -177,16 +176,68 @@ classifier commutes with this operation. See Cnossen, Definitions
         (rev (next = base-s) right-path right-normal right-simplified)) in
     let F-s := fib D W post base-s in
     let F-t := fib (hom A t x) V post-t base-t in
+    let classify-s := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null s in
+    let classify-t := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null t in
+    let map := precompose-representable-fiber-data s t g in
+    let right-fiber := map (classify-t h) in
+    triple-concat F-s (classify-s hg) (left-arrow , left-path) (right-arrow , right-path) right-fiber
+      (classify-hom-of-zero-square-by-absorption extext A seg-A k x z y zero-z i f null s hg)
+      (path-in-homotopy-fiber-from-source-path D W post base-s left-arrow right-arrow a left-path right-path paths)
+      (ap F-t F-s (hi , path-h) (classify-t h) map
+        (rev F-t (classify-t h) (hi , path-h)
+          (classify-hom-of-zero-square-by-absorption extext A seg-A k x z y zero-z i f null t h)))
+
+#def classify-hom-of-zero-square-from-identity uses (extext A seg-A z x y zero-z f k i null)
+  ( t : A)
+  ( h : hom A t k)
+  : let classify := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null in
+    classify t h = precompose-representable-fiber-data t k h (classify k (id-hom A k))
+  :=
+    let classify := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null in
+    let F := fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+      (zero-morphism A seg-A z zero-z t y) in
+    let hi := comp-is-segal A seg-A t k k h (id-hom A k) in
+    let e := comp-id-is-segal A seg-A t k h in
+    concat F (classify t h) (classify t hi)
+      (precompose-representable-fiber-data t k h (classify k (id-hom A k)))
+      (ap (hom A t k) F h hi (classify t) (rev (hom A t k) hi h e))
+      (classify-hom-of-zero-square-precomposition t k h (id-hom A k))
+
+#def is-fiber-square-from-representable-comparison-at-identity
+  uses (extext A seg-A z x y zero-z f k i null)
+  ( e : (t : A) → Equiv (hom A t k)
+      (fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+        (zero-morphism A seg-A z zero-z t y)))
+  ( determines : (t : A) → (h : hom A t k) →
+      first (e t) h = precompose-representable-fiber-data t k h (first (e k) (id-hom A k)))
+  ( at-identity : first (e k) (id-hom A k) =
+      classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null k (id-hom A k))
+  : is-fiber-square-with-zero-object extext A seg-A k x z y zero-z i f null
+  :=
+    let classify := classify-hom-of-zero-square extext A seg-A k x z y zero-z i f null in
+    let F := \ (t : A) → fib (hom A t x) (hom A t y) (postcomp-is-segal A seg-A x y f t)
+      (zero-morphism A seg-A z zero-z t y) in
+    let start := first (e k) (id-hom A k) in
+    let finish := classify k (id-hom A k) in
+    let agree := \ (t : A) (h : hom A t k) →
+      let pre := precompose-representable-fiber-data t k h in
+      triple-concat (F t) (first (e t) h) (pre start) (pre finish) (classify t h)
+        (determines t h) (ap (F k) (F t) start finish pre at-identity)
+        (rev (F t) (classify t h) (pre finish) (classify-hom-of-zero-square-from-identity t h)) in
+    second (iff-fiber-square-and-classifier-equiv extext A seg-A k x z y zero-z i f null)
+      (\ (t : A) → is-equiv-rev-homotopy (hom A t k) (F t) (first (e t)) (classify t) (agree t) (second (e t)))
+
+#variable universal : is-fiber-square-with-zero-object extext A seg-A k x z y zero-z i f null
+
+#def equiv-hom-fiber-precomposition uses (extext A seg-A z x y zero-z f k i null universal)
+  ( s t : A)
+  ( g : hom A s t)
+  ( h : hom A t k)
+  : let hg := comp-is-segal A seg-A s t k g h in
     let E-s := equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal s in
     let E-t := equiv-hom-fiber-is-fiber-square extext A seg-A k x z y zero-z i f null universal t in
-    let map := precompose-representable-fiber-data s t g in
-    let right-fiber := map (first E-t h) in
-    triple-concat F-s (first E-s hg) (left-arrow , left-path) (right-arrow , right-path) right-fiber
-      (equiv-hom-fiber-computation-by-absorption extext A seg-A k x z y zero-z i f null universal s hg)
-      (path-in-homotopy-fiber-from-source-path D W post base-s left-arrow right-arrow a left-path right-path paths)
-      (ap F-t F-s (hi , path-h) (first E-t h) map
-        (rev F-t (first E-t h) (hi , path-h)
-          (equiv-hom-fiber-computation-by-absorption extext A seg-A k x z y zero-z i f null universal t h)))
+    first E-s hg = precompose-representable-fiber-data s t g (first E-t h)
+  := classify-hom-of-zero-square-precomposition s t g h
 
 #end precompose-representable-fiber
 ```
