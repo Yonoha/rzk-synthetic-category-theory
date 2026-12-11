@@ -180,6 +180,15 @@ Cnossen, Definition 1.3.13 and the proof of Theorem 4.2.2.
         (equiv-comp (Σ (r : R) , Paths3 r) (Σ (l : L) , Witness l) L swap collapse))
 
 
+#def simultaneous-boundary-cone-decoder-is-source-projection uses (A B C f g x y z a b)
+  ( c : simultaneous-loop-boundary-cones)
+  : first equiv-simultaneous-loop-boundary-cones-to-loops c =
+    ap simultaneous-pointed-fiber A
+      (first-simultaneous-loop-boundary (first (second c)))
+      (second-simultaneous-loop-boundary (first c))
+      (\ p → first p) (second (second c))
+  := refl
+
 #def simultaneous-source-loop-coordinate-data uses (A B C f g x y z a b)
   ( l : x = x)
   : let q := conjugate-loop-along-path B y (f x) (rev B (f x) y a) (ap A B x x f l) in

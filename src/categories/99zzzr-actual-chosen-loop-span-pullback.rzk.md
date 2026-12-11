@@ -5,7 +5,9 @@ into the mixed span fiber receive the actual chosen loop maps
 of the span legs. The simultaneous-fiber test calculation compares
 the actual representable cone classifier with this two-coordinate
 pullback. The projection computations are for the maps obtained by
-applying the actual loop function to the supplied span. See Cnossen,
+applying the actual loop function to the supplied span. The decoder
+retains the full test cone and identifies its identity type with the
+identity type of the source loop. See Cnossen,
 Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
 
 ```rzk
@@ -34,6 +36,64 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
 #variable f : hom A x y
 #variable g : hom A x w
 
+#def equiv-actual-loop-span-test-to-simultaneous-boundary-cones
+  uses (extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let Pure := simultaneous-loop-boundary-cones D V W F G zx zy zw af ag in
+    Equiv Cone Pure
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let (dy , first-test) := realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g in
+    let (dw , second-test) := realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g in
+    let Y := hom A t (O y) in
+    let Z := hom A t (O w) in
+    let H := hom A t a in
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let py := equiv-hom-to-chosen-loop-path-at-test t y in
+    let pw := equiv-hom-to-chosen-loop-path-at-test t w in
+    let Mixed := simultaneous-zero-fiber-tests A seg-A z zero-z x y w f g t in
+    let E := equiv-hom-mixed-span-fiber-to-simultaneous-tests extext A seg-A z zero-z fibers x y w f g t in
+    let left := postcomp-is-segal A seg-A (O y) a dy t in
+    let right := postcomp-is-segal A seg-A (O w) a dw t in
+    let pure-left := first-simultaneous-loop-boundary D V W F G zx zy zw af ag in
+    let pure-right := second-simultaneous-loop-boundary D V W F G zx zy zw af ag in
+    let Q := zy = zy in
+    let R := zw = zw in
+    let left-path := \ (h : Y) → rev Mixed (first E (left h)) (pure-left (first py h)) (first-test t h) in
+    let right-path := second-test t in
+    let map := map-homotopy-pullback-of-cospans Y Z H Q R Mixed left right pure-left pure-right
+      (first py) (first pw) (first E) left-path right-path in
+    (map , is-equiv-map-homotopy-pullback-of-equivalent-cospans
+      Y Z H Q R Mixed left right pure-left pure-right (first py) (first pw) (first E) left-path right-path
+      (second py) (second pw) (second E))
+
 #def actual-loop-span-test-equivalence uses (extext A seg-A z zero-z fibers x y w f g)
   ( t : A)
   : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
@@ -52,12 +112,11 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
     let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
     let (b , (i , _)) := fibers x y f in
     let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
-    let (dy , first-test) := realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g in
-    let (dw , second-test) := realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
     let X := hom A t (O x) in
     let Y := hom A t (O y) in
     let Z := hom A t (O w) in
-    let H := hom A t a in
     let D := hom A t x in
     let V := hom A t y in
     let W := hom A t w in
@@ -71,23 +130,11 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
     let px := equiv-hom-to-chosen-loop-path-at-test t x in
     let py := equiv-hom-to-chosen-loop-path-at-test t y in
     let pw := equiv-hom-to-chosen-loop-path-at-test t w in
-    let Mixed := simultaneous-zero-fiber-tests A seg-A z zero-z x y w f g t in
-    let E := equiv-hom-mixed-span-fiber-to-simultaneous-tests extext A seg-A z zero-z fibers x y w f g t in
-    let left := postcomp-is-segal A seg-A (O y) a dy t in
-    let right := postcomp-is-segal A seg-A (O w) a dw t in
-    let pure-left := first-simultaneous-loop-boundary D V W F G zx zy zw af ag in
-    let pure-right := second-simultaneous-loop-boundary D V W F G zx zy zw af ag in
     let Q := zy = zy in
     let R := zw = zw in
     let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
     let Pure := simultaneous-loop-boundary-cones D V W F G zx zy zw af ag in
-    let left-path := \ (h : Y) → rev Mixed (first E (left h)) (pure-left (first py h)) (first-test t h) in
-    let right-path := second-test t in
-    let map := map-homotopy-pullback-of-cospans Y Z H Q R Mixed left right pure-left pure-right
-      (first py) (first pw) (first E) left-path right-path in
-    let iso : Equiv Cone Pure := (map , is-equiv-map-homotopy-pullback-of-equivalent-cospans
-      Y Z H Q R Mixed left right pure-left pure-right (first py) (first pw) (first E) left-path right-path
-      (second py) (second pw) (second E)) in
+    let iso := equiv-actual-loop-span-test-to-simultaneous-boundary-cones t in
     let encode := source-loop-to-simultaneous-boundary-cone D V W F G zx zy zw af ag in
     let pure-equiv : Equiv (zx = zx) Pure := (encode ,
       is-equiv-source-loop-to-simultaneous-boundary-cone D V W F G zx zy zw af ag) in
@@ -117,6 +164,155 @@ Definitions 1.3.13 and 4.1.5 and the proof of Theorem 4.2.2.
           let agrees := concat R (first pw w0) r (first pw goal) projection (rev R (first pw goal) r actual) in
           first (inv-equiv (w0 = goal) (first pw w0 = first pw goal)
             (equiv-ap-is-equiv Z R (first pw) (second pw) w0 goal)) agrees)))
+
+#def equiv-actual-loop-span-test-cones-to-source-loop
+  uses (extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    Equiv Cone (zx = zx)
+  :=
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let Pure := simultaneous-loop-boundary-cones D V W F G zx zy zw af ag in
+    equiv-comp Cone Pure (zx = zx)
+      (equiv-actual-loop-span-test-to-simultaneous-boundary-cones t)
+      (equiv-simultaneous-loop-boundary-cones-to-loops D V W F G zx zy zw af ag)
+
+#def actual-loop-span-test-cone-source-path-computation
+  uses (extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let Mixed := simultaneous-zero-fiber-tests A seg-A z zero-z x y w f g t in
+    (c : Cone) →
+    let image := first (equiv-actual-loop-span-test-to-simultaneous-boundary-cones t) c in
+    let left := first-simultaneous-loop-boundary D V W F G zx zy zw af ag (first (second image)) in
+    let right := second-simultaneous-loop-boundary D V W F G zx zy zw af ag (first image) in
+    first (equiv-actual-loop-span-test-cones-to-source-loop t) c =
+      ap Mixed D left right (\ p → first p) (second (second image))
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    \ c → simultaneous-boundary-cone-decoder-is-source-projection D V W F G zx zy zw af ag
+      (first (equiv-actual-loop-span-test-to-simultaneous-boundary-cones t) c)
+
+#def actual-loop-span-test-equivalence-source-loop
+  uses (extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    (h : hom A t (O x)) →
+    first (equiv-actual-loop-span-test-cones-to-source-loop t)
+      (first (first (actual-loop-span-test-equivalence t)) h) =
+      first (equiv-hom-to-chosen-loop-path-at-test t x) h
+  :=
+    let D := hom A t x in
+    let V := hom A t y in
+    let W := hom A t w in
+    let zx := zero-morphism A seg-A z zero-z t x in
+    let zy := zero-morphism A seg-A z zero-z t y in
+    let zw := zero-morphism A seg-A z zero-z t w in
+    let F := postcomp-is-segal A seg-A x y f t in
+    let G := postcomp-is-segal A seg-A x w g t in
+    let af := postcompose-zero-morphism extext A seg-A z zero-z t x y f in
+    let ag := postcompose-zero-morphism extext A seg-A z zero-z t x w g in
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let Pure := simultaneous-loop-boundary-cones D V W F G zx zy zw af ag in
+    let span-map := equiv-actual-loop-span-test-to-simultaneous-boundary-cones t in
+    let pure-decoder := equiv-simultaneous-loop-boundary-cones-to-loops D V W F G zx zy zw af ag in
+    let encode := source-loop-to-simultaneous-boundary-cone D V W F G zx zy zw af ag in
+    \ h →
+      let l := first (equiv-hom-to-chosen-loop-path-at-test t x) h in
+      let c := first (inv-equiv Cone Pure span-map) (encode l) in
+      let step := ap Pure (zx = zx) (first span-map c) (encode l) (first pure-decoder)
+        (inv-equiv-cancel' Cone Pure span-map (encode l)) in
+      concat (zx = zx) (first pure-decoder (first span-map c)) (first pure-decoder (encode l)) l step
+        (simultaneous-boundary-cone-source-loop-roundtrip D V W F G zx zy zw af ag l)
+
+#def eq-actual-loop-span-test-cones-of-eq-source-loop
+  uses (extext A seg-A z zero-z fibers x y w f g)
+  ( t : A)
+  : let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    (c c' : Cone) →
+    (first (equiv-actual-loop-span-test-cones-to-source-loop t) c =
+      first (equiv-actual-loop-span-test-cones-to-source-loop t) c') → c = c'
+  :=
+    let O := \ (v : A) → first (chosen-loop-square-from-fibers extext A seg-A z zero-z fibers v) in
+    let (b , (i , _)) := fibers x y f in
+    let a := first (fibers b w (comp-is-segal A seg-A b x w i g)) in
+    let dy := first (realized-first-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let dw := first (realized-second-mixed-span-boundary extext A seg-A z zero-z fibers x y w f g) in
+    let Cone := pullback-hom-cones A seg-A (O y) (O w) a dy dw t in
+    let zero := zero-morphism A seg-A z zero-z t x in
+    let E := equiv-actual-loop-span-test-cones-to-source-loop t in
+    \ c c' p → first (inv-equiv (c = c') (first E c = first E c')
+      (equiv-ap-is-equiv Cone (zero = zero) (first E) (second E) c c')) p
 
 #variable funext : FunExt
 
