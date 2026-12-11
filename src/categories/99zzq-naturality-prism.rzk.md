@@ -158,7 +158,17 @@ See Riehl–Shulman, Propositions 5.9 and 6.6.
   := uniqueness-comp-is-segal A seg-A prism-end-0 prism-end-1 prism-end-2
       prism-end-edge-01 prism-end-edge-12 prism-end-edge-02 (\ (t , s) → P ((t , s) , 1₂))
 
-#def prism-pasting-path uses (extext A seg-A P)
+#def prism-pasting-path-with-face-paths uses (extext A seg-A P)
+  ( start-path : comp-is-segal A seg-A prism-start-0 prism-start-1 prism-start-2
+      prism-start-edge-01 prism-start-edge-12 = prism-start-edge-02)
+  ( end-path : comp-is-segal A seg-A prism-end-0 prism-end-1 prism-end-2
+      prism-end-edge-01 prism-end-edge-12 = prism-end-edge-02)
+  ( path-01 : comp-is-segal A seg-A prism-start-0 prism-end-0 prism-end-1
+      prism-transverse-0 prism-end-edge-01 =
+    comp-is-segal A seg-A prism-start-0 prism-start-1 prism-end-1 prism-start-edge-01 prism-transverse-1)
+  ( path-12 : comp-is-segal A seg-A prism-start-1 prism-end-1 prism-end-2
+      prism-transverse-1 prism-end-edge-12 =
+    comp-is-segal A seg-A prism-start-1 prism-start-2 prism-end-2 prism-start-edge-12 prism-transverse-2)
   : comp-is-segal A seg-A prism-start-0 prism-end-0 prism-end-2 prism-transverse-0 prism-end-edge-02 =
       comp-is-segal A seg-A prism-start-0 prism-start-2 prism-end-2 prism-start-edge-02 prism-transverse-2
   :=
@@ -191,18 +201,24 @@ See Riehl–Shulman, Propositions 5.9 and 6.6.
     let start-right := prepend-u (comp-is-segal A seg-A b c f v r) in
     let start-left := append-r start-composite in
     let first-step := rev W end-right from-end
-      (ap (hom A d f) W end-composite prism-end-edge-02 prepend-l prism-end-triangle-path) in
+      (ap (hom A d f) W end-composite prism-end-edge-02 prepend-l end-path) in
     let step-2 := rev-associative-is-segal extext A seg-A a d e f l u' v' in
     let step-3 := ap (hom A a e) W (comp-is-segal A seg-A a d e l u')
-      (comp-is-segal A seg-A a b e u m) append-v' prism-square-path-01 in
+      (comp-is-segal A seg-A a b e u m) append-v' path-01 in
     let step-4 := associative-is-segal extext A seg-A a b e f u m v' in
     let step-5 := ap (hom A b f) W (comp-is-segal A seg-A b e f m v')
-      (comp-is-segal A seg-A b c f v r) prepend-u prism-square-path-12 in
+      (comp-is-segal A seg-A b c f v r) prepend-u path-12 in
     let step-6 := rev-associative-is-segal extext A seg-A a b c f u v r in
-    let last-step := ap (hom A a c) W start-composite prism-start-edge-02 append-r prism-start-triangle-path in
+    let last-step := ap (hom A a c) W start-composite prism-start-edge-02 append-r start-path in
     quintuple-concat W from-end end-right end-left middle-left middle-right to-start
       first-step step-2 step-3 step-4
       (triple-concat W middle-right start-right start-left to-start step-5 step-6 last-step)
+
+#def prism-pasting-path uses (extext A seg-A P)
+  : comp-is-segal A seg-A prism-start-0 prism-end-0 prism-end-2 prism-transverse-0 prism-end-edge-02 =
+      comp-is-segal A seg-A prism-start-0 prism-start-2 prism-end-2 prism-start-edge-02 prism-transverse-2
+  := prism-pasting-path-with-face-paths prism-start-triangle-path prism-end-triangle-path
+    prism-square-path-01 prism-square-path-12
 
 #def prism-square-path-agrees-with-pasting uses (extext A seg-A P)
   : prism-pasting-path = prism-square-path-02
