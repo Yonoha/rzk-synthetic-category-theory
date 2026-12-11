@@ -97,15 +97,19 @@ Riehl–Shulman, Proposition 5.9, and HoTT Book §§2.1–2.2 and 2.7.
 #variable bottom : hom A y w
 #variable square : comp-is-segal A seg-A k x w top right = comp-is-segal A seg-A k y w left bottom
 
-#def restrict-hom-to-pullback-cone-at-zero uses (extext A seg-A z zero-z k x y w top left right bottom square)
+#def restrict-hom-to-pullback-cone-at-zero-commutes
+  uses (extext A seg-A z zero-z k x y w top left right bottom square)
   ( t : A)
   : let zero := zero-morphism A seg-A z zero-z t in
-    let r := postcomp-is-segal A seg-A x w right t in
-    let s := postcomp-is-segal A seg-A y w bottom t in
-    let p := postcompose-zero-morphism extext A seg-A z zero-z t x w right in
-    let q := postcompose-zero-morphism extext A seg-A z zero-z t y w bottom in
-    restrict-hom-to-pullback-cone extext A seg-A k x y w top left right bottom square t (zero k) =
-      (zero y , (zero x , zig-zag-concat (hom A t w) (r (zero x)) (zero w) (s (zero y)) p q))
+    let R := postcomp-is-segal A seg-A x w right t in
+    let S := postcomp-is-segal A seg-A y w bottom t in
+    let (v , (u , raw)) := restrict-hom-to-pullback-cone extext A seg-A k x y w top left right bottom square t (zero k) in
+    let absorb := postcompose-zero-morphism extext A seg-A z zero-z t in
+    let top-path := ap (hom A t x) (hom A t w) u (zero x) R (absorb k x top) in
+    let left-path := ap (hom A t y) (hom A t w) v (zero y) S (absorb k y left) in
+    let normal := zig-zag-concat (hom A t w) (R (zero x)) (zero w) (S (zero y)) (absorb x w right) (absorb y w bottom) in
+    concat (hom A t w) (R u) (S v) (S (zero y)) raw left-path =
+      concat (hom A t w) (R u) (R (zero x)) (S (zero y)) top-path normal
   :=
     let D := hom A t x in
     let S := hom A t y in
@@ -126,18 +130,33 @@ Riehl–Shulman, Proposition 5.9, and HoTT Book §§2.1–2.2 and 2.7.
     let left-zero := absorb k y left in
     let right-zero := absorb x w right in
     let bottom-zero := absorb y w bottom in
-    let raw := triple-concat W (r u) (post-zero top-right) (post-zero left-bottom) (s v)
-      a m (rev W (s v) (post-zero left-bottom) b) in
-    let normal := zig-zag-concat W (r (zero x)) (zero w) (s (zero y)) right-zero bottom-zero in
-    path-in-homotopy-pullback-from-leg-paths D S W r s
-      u (zero x) v (zero y) top-zero left-zero raw normal
-      (compare-cone-path-along-zero-absorptions W (r u) (s v) (r (zero x)) (s (zero y))
+    compare-cone-path-along-zero-absorptions W (r u) (s v) (r (zero x)) (s (zero y))
         (post-zero top-right) (post-zero left-bottom) (zero w) a m b
         (ap D W u (zero x) r top-zero) (ap S W v (zero y) s left-zero)
         right-zero bottom-zero (absorb k w top-right) (absorb k w left-bottom)
         (postcompose-zero-morphism-composite extext A seg-A z zero-z t k x w top right)
         (postcompose-zero-morphism-composite extext A seg-A z zero-z t k y w left bottom)
-        (postcompose-zero-morphism-path-naturality extext A seg-A z zero-z t k w top-right left-bottom square))
+        (postcompose-zero-morphism-path-naturality extext A seg-A z zero-z t k w top-right left-bottom square)
+
+#def restrict-hom-to-pullback-cone-at-zero uses (extext A seg-A z zero-z k x y w top left right bottom square)
+  ( t : A)
+  : let zero := zero-morphism A seg-A z zero-z t in
+    let r := postcomp-is-segal A seg-A x w right t in
+    let s := postcomp-is-segal A seg-A y w bottom t in
+    let p := postcompose-zero-morphism extext A seg-A z zero-z t x w right in
+    let q := postcompose-zero-morphism extext A seg-A z zero-z t y w bottom in
+    restrict-hom-to-pullback-cone extext A seg-A k x y w top left right bottom square t (zero k) =
+      (zero y , (zero x , zig-zag-concat (hom A t w) (r (zero x)) (zero w) (s (zero y)) p q))
+  :=
+    let zero := zero-morphism A seg-A z zero-z t in
+    let r := postcomp-is-segal A seg-A x w right t in
+    let s := postcomp-is-segal A seg-A y w bottom t in
+    let (v , (u , raw)) := restrict-hom-to-pullback-cone extext A seg-A k x y w top left right bottom square t (zero k) in
+    let absorb := postcompose-zero-morphism extext A seg-A z zero-z t in
+    let normal := zig-zag-concat (hom A t w) (r (zero x)) (zero w) (s (zero y)) (absorb x w right) (absorb y w bottom) in
+    path-in-homotopy-pullback-from-leg-paths (hom A t x) (hom A t y) (hom A t w) r s
+      u (zero x) v (zero y) (absorb k x top) (absorb k y left) raw normal
+      (restrict-hom-to-pullback-cone-at-zero-commutes t)
 
 #end pullback-zeros
 ```
