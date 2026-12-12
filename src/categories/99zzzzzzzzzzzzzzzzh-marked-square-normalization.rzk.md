@@ -451,18 +451,5 @@ constant-square comparison itself remains an input.
     normalize-postcomposed-square-with-marks extext A seg-A (O x) (O y) (O w) F G a dy dw q
       (O v) e j k R S l m (ap-hom-square-path A A seg-A seg-A O x y w v f g r s p) equality
 
-#def actual-completion-equality-from-constant uses (funext extext A rezk-A z zero-z fibers loop-equiv x y w v f g r s p universal)
-  ( at-constant : forward-recovered-square-comparison-family funext extext A (first rezk-A)
-      z zero-z fibers x (directed-square-constant-at-source A x))
-  : let seg-A := first rezk-A in
-    let (v0 , (_ , (c0 , (_ , proof0)))) :=
-      chosen-span-pullback-completion-from-loop-equivalence funext extext A seg-A z zero-z fibers loop-equiv x y w f g in
-    (v0 , (c0 , proof0)) =_{actual-pullback-completion-type A seg-A extext x y w f g}
-      (v , ((s , (r , p)) , universal))
-  :=
-    eq-actual-completions-from-normalized-looped-square-path
-      funext extext A rezk-A z zero-z fibers loop-equiv x y w v f g r s p universal
-      (normalized-square-equality-from-constant at-constant)
-
 #end reflect-after-marked-comparison
 ```
