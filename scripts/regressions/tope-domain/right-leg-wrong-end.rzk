@@ -1,0 +1,10 @@
+#lang rzk-1
+
+#def horn : (2 × 2) → TOPE := \ (t , s) → s ≡ 0₂ ∨ t ≡ 1₂
+#def leg : horn → TOPE := \ (t , s) → t ≡ 1₂
+#def clipped : leg → TOPE := \ (_ , s) → s ≡ 0₂
+#def sections (I : CUBE) (face : I → TOPE) (A : U) : U := face → A
+
+-- The point lies on the right leg, but its second coordinate fails the guard.
+#def outside (A : U) (f : sections (2 × 2) clipped A) : A
+  := f (1₂ , 1₂)

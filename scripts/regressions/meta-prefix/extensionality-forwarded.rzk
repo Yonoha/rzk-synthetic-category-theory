@@ -1,0 +1,20 @@
+#lang rzk-1
+
+#def ExtSchema : U :=
+  (I : CUBE) → (ψ : I → TOPE) → (ϕ : ψ → TOPE) → (D : ψ → U) → (t : ψ) → D t → D t
+
+#section original
+#variable X : U
+#variable x : X
+#variable e : ExtSchema
+#def Property uses (X x e) : U := e 2 (\ _ → TOP) (\ _ → BOT) (\ _ → X) 1_2 x = x
+#def compare uses (X x e) : Σ (_ : Unit), Property → Property := (unit, \ p → p)
+#end original
+
+#section application
+#variable X : U
+#variable x : X
+#variable extext : ExtSchema
+#def result uses (X x extext) (p : Property X x extext) : Property X x extext :=
+  second (compare X x extext) p
+#end application

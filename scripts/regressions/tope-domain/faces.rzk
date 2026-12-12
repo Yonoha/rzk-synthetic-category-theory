@@ -1,0 +1,43 @@
+#lang rzk-1
+
+-- Standalone extracts of the restricted family expressions from sHoTT.
+#def simplex : (2 × 2 × 2) → TOPE
+  := \ ((x , y) , z) → z ≤ y ∧ y ≤ x
+
+#def horn-one : simplex → TOPE
+  := \ ((x , y) , z) → z ≡ 0₂ ∨ y ≡ z ∨ x ≡ 1₂
+
+#def horn-two : simplex → TOPE
+  := \ ((x , y) , z) → z ≡ 0₂ ∨ x ≡ y ∨ x ≡ 1₂
+
+#def horn : (2 × 2) → TOPE := \ (t , s) → s ≡ 0₂ ∨ t ≡ 1₂
+#def right-leg : horn → TOPE := \ (t , s) → t ≡ 1₂
+#def left-leg : horn → TOPE := \ (t , s) → s ≡ 0₂
+#def right-leg-start : right-leg → TOPE := \ (_ , s) → s ≡ 0₂
+#def left-leg-end : left-leg → TOPE := \ (t , _) → t ≡ 1₂
+
+-- Each tetrahedron face is the image of an ordered pair of coordinates.
+#def face-three : (2 × 2 × 2) → TOPE := \ ((x , y) , z) → z ≡ 0₂ ∧ y ≤ x
+#def face-two : (2 × 2 × 2) → TOPE := \ ((x , y) , z) → y ≡ z ∧ y ≤ x
+#def face-one : (2 × 2 × 2) → TOPE := \ ((x , y) , z) → x ≡ y ∧ z ≤ y
+#def face-zero : (2 × 2 × 2) → TOPE := \ ((x , y) , z) → x ≡ 1₂ ∧ z ≤ y
+#def corner : (2 × 2) → TOPE := \ (t , s) → t ≡ 1₂ ∧ s ≡ 0₂
+
+-- Pass the inferred faces to full-cube family parameters. Each application
+-- of a section checks one direction of entailment in the ambient cube.
+#def same-face (I : CUBE) (X Y : I → TOPE) : U
+  := Σ (_ : (A : U) → (X → A) → (Y → A)) , ((A : U) → (Y → A) → (X → A))
+
+#def check-first-horn
+  : same-face (2 × 2 × 2) horn-one (\ p → face-three p ∨ face-two p ∨ face-zero p)
+  := (\ A f p → f p , \ A g p → g p)
+
+#def check-second-horn
+  : same-face (2 × 2 × 2) horn-two (\ p → face-three p ∨ face-one p ∨ face-zero p)
+  := (\ A f p → f p , \ A g p → g p)
+
+#def check-right-leg-start : same-face (2 × 2) right-leg-start corner
+  := (\ A f p → f p , \ A g p → g p)
+
+#def check-left-leg-end : same-face (2 × 2) left-leg-end corner
+  := (\ A f p → f p , \ A g p → g p)

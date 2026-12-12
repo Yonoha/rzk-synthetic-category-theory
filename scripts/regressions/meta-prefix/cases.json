@@ -1,0 +1,31 @@
+[
+  {
+    "file": "cofinality-unsaturated.rzk", "exit": 0,
+    "diagnostics": [
+      {"code": "MetaPrefixWarning", "line": 12, "contains": "comma is used with 2 of its 3"},
+      {"code": "MetaPrefixWarning", "line": 15, "contains": "along-map is used with 4 of its 5"}
+    ]
+  },
+  {
+    "file": "cofinality-unsaturated.rzk", "mode": "error", "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorRSTT", "line": 12, "contains": "unsaturated schematic parameters"},
+      {"code": "MetaPrefixWarning", "line": 12, "contains": "comma is used with 2 of its 3"}
+    ]
+  },
+  {"file": "cofinality-forwarded.rzk", "mode": "error", "exit": 0, "diagnostics": []},
+  {
+    "file": "extensionality-let.rzk", "exit": 0,
+    "diagnostics": [
+      {"code": "MetaPrefixWarning", "line": 18, "contains": "extext is used with 0 of its 4"}
+    ]
+  },
+  {
+    "file": "extensionality-let.rzk", "mode": "error", "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorRSTT", "line": 18, "contains": "unsaturated schematic parameters"},
+      {"code": "MetaPrefixWarning", "line": 18, "contains": "extext is used with 0 of its 4"}
+    ]
+  },
+  {"file": "extensionality-forwarded.rzk", "mode": "error", "exit": 0, "diagnostics": []}
+]

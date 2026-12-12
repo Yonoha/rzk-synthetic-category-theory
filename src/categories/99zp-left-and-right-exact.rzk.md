@@ -59,7 +59,6 @@ Proposition 1.1.4.1.
       (is-square-exact-segal-map A B seg-A seg-B F extext → is-right-square-exact-segal-map)
       (is-right-square-exact-segal-map → is-square-exact-segal-map A B seg-A seg-B F extext)
   :=
-    let compare := iff-square-exact-preserves-pushouts-segal-map A B seg-A seg-B F extext stable-A stable-B in
     ( (\ exact →
         let image-zero := first exact z-A zero-A in
         ( (\ a init →
@@ -72,7 +71,8 @@ Proposition 1.1.4.1.
           let target-iso := iso-initial B seg-B z-B (F a) (first zero-B)
             (preserve-initial a (first zero-a)) in
           is-zero-object-iso-is-zero-object extext B seg-B z-B (F a) zero-B target-iso in
-        second compare (preserve-zero , preserve-pushouts)))
+        second (iff-square-exact-preserves-pushouts-segal-map A B seg-A seg-B F extext stable-A stable-B)
+          (preserve-zero , preserve-pushouts)))
 
 #def iff-square-exact-left-square-exact-segal-map
   uses (A B seg-A seg-B F extext z-A z-B zero-A zero-B stable-A stable-B)
@@ -80,7 +80,6 @@ Proposition 1.1.4.1.
       (is-square-exact-segal-map A B seg-A seg-B F extext → is-left-square-exact-segal-map)
       (is-left-square-exact-segal-map → is-square-exact-segal-map A B seg-A seg-B F extext)
   :=
-    let compare := iff-square-exact-preserves-pullbacks-segal-map A B seg-A seg-B F extext stable-A stable-B in
     ( (\ exact →
         let image-zero := first exact z-A zero-A in
         ( (\ a final →
@@ -93,7 +92,8 @@ Proposition 1.1.4.1.
           let target-iso := iso-final B seg-B z-B (F a) (second zero-B)
             (preserve-final a (second zero-a)) in
           is-zero-object-iso-is-zero-object extext B seg-B z-B (F a) zero-B target-iso in
-        second compare (preserve-zero , preserve-pullbacks)))
+        second (iff-square-exact-preserves-pullbacks-segal-map A B seg-A seg-B F extext stable-A stable-B)
+          (preserve-zero , preserve-pullbacks)))
 
 #end left-and-right-square-exactness
 ```

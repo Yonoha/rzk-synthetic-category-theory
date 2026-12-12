@@ -159,22 +159,21 @@ to these total types. See also
       (\ (b , y) →
         let K : U := comma-over A B g b in
         let Q : K → U := \ (a , u) → Σ (x : P (g a)) , dhom B (g a) b u P x y in
-        let weak-K : is-weakly-contractible K :=
-          is-weakly-contractible-comma-over-is-initial-functor funext extext A B segal-B g initial-g b in
-        let weak-Q : (j : K) → is-weakly-contractible (Q j) := \ (a , u) →
-          let lift : Σ (x : P (g a)) , Σ (k : dhom B (g a) b u P x y) ,
-            is-cartesian-arrow B (g a) b u P x y k := cartesian-P (g a) b u y in
-          let x : P (g a) := first lift in
-          let equivalence : Equiv (slice (P (g a)) x) (Q (a , u)) :=
-            total-equiv-family-of-equiv (P (g a)) (\ z → hom (P (g a)) z x) (\ z → dhom B (g a) b u P z y)
-              (\ z → hom-equiv-from-cartesian-lift B P inner-P (g a) b u z x y (first (second lift)) (second (second lift))) in
-          is-weakly-contractible-from-equivalence funext (Q (a , u)) (slice (P (g a)) x)
-            (inv-equiv (slice (P (g a)) x) (Q (a , u)) equivalence)
-            (is-weakly-contractible-has-final-object funext (slice (P (g a)) x) (x , id-hom (P (g a)) x)
-              (is-final-id-hom-is-segal (P (g a)) (second inner-P (g a)) x)) in
         is-weakly-contractible-from-equivalence funext (comma-over E' E total-base-change (b , y)) (total-type K Q)
           (equiv-comma-over-total-base-change b y)
-          (is-weakly-contractible-total-from-base-and-fibers funext K Q weak-K weak-Q))
+          (is-weakly-contractible-total-from-base-and-fibers funext K Q
+            (is-weakly-contractible-comma-over-is-initial-functor funext extext A B segal-B g initial-g b)
+            (\ (a , u) →
+              let lift : Σ (x : P (g a)) , Σ (k : dhom B (g a) b u P x y) ,
+                is-cartesian-arrow B (g a) b u P x y k := cartesian-P (g a) b u y in
+              let x : P (g a) := first lift in
+              let equivalence : Equiv (slice (P (g a)) x) (Q (a , u)) :=
+                total-equiv-family-of-equiv (P (g a)) (\ z → hom (P (g a)) z x) (\ z → dhom B (g a) b u P z y)
+                  (\ z → hom-equiv-from-cartesian-lift B P inner-P (g a) b u z x y (first (second lift)) (second (second lift))) in
+              is-weakly-contractible-from-equivalence funext (Q (a , u)) (slice (P (g a)) x)
+                (inv-equiv (slice (P (g a)) x) (Q (a , u)) equivalence)
+                (is-weakly-contractible-has-final-object funext (slice (P (g a)) x) (x , id-hom (P (g a)) x)
+                  (is-final-id-hom-is-segal (P (g a)) (second inner-P (g a)) x)))))
 
 #def is-final-total-base-change-along-cocartesian
   uses (B g P funext extext inner-P)
@@ -189,21 +188,20 @@ to these total types. See also
       (\ (b , y) →
         let K : U := comma-under A B g b in
         let Q : K → U := \ (a , u) → Σ (x : P (g a)) , dhom B b (g a) u P y x in
-        let weak-K : is-weakly-contractible K :=
-          is-weakly-contractible-comma-under-is-final-functor funext extext A B segal-B g final-g b in
-        let weak-Q : (j : K) → is-weakly-contractible (Q j) := \ (a , u) →
-          let lift : cocartesian-lift B b (g a) u P y := cocartesian-P b (g a) u y in
-          let x : P (g a) := first lift in
-          let equivalence : Equiv (coslice (P (g a)) x) (Q (a , u)) :=
-            total-equiv-family-of-equiv (P (g a)) (\ z → hom (P (g a)) x z) (\ z → dhom B b (g a) u P y z)
-              (\ z → hom-equiv-from-cocartesian-lift B P inner-P b (g a) u y x z (first (second lift)) (second (second lift))) in
-          is-weakly-contractible-from-equivalence funext (Q (a , u)) (coslice (P (g a)) x)
-            (inv-equiv (coslice (P (g a)) x) (Q (a , u)) equivalence)
-            (is-weakly-contractible-has-initial-object funext (coslice (P (g a)) x) (x , id-hom (P (g a)) x)
-              (is-initial-id-hom-is-segal (P (g a)) (second inner-P (g a)) x)) in
         is-weakly-contractible-from-equivalence funext (comma-under E' E total-base-change (b , y)) (total-type K Q)
           (equiv-comma-under-total-base-change b y)
-          (is-weakly-contractible-total-from-base-and-fibers funext K Q weak-K weak-Q))
+          (is-weakly-contractible-total-from-base-and-fibers funext K Q
+            (is-weakly-contractible-comma-under-is-final-functor funext extext A B segal-B g final-g b)
+            (\ (a , u) →
+              let lift : cocartesian-lift B b (g a) u P y := cocartesian-P b (g a) u y in
+              let x : P (g a) := first lift in
+              let equivalence : Equiv (coslice (P (g a)) x) (Q (a , u)) :=
+                total-equiv-family-of-equiv (P (g a)) (\ z → hom (P (g a)) x z) (\ z → dhom B b (g a) u P y z)
+                  (\ z → hom-equiv-from-cocartesian-lift B P inner-P b (g a) u y x z (first (second lift)) (second (second lift))) in
+              is-weakly-contractible-from-equivalence funext (Q (a , u)) (coslice (P (g a)) x)
+                (inv-equiv (coslice (P (g a)) x) (Q (a , u)) equivalence)
+                (is-weakly-contractible-has-initial-object funext (coslice (P (g a)) x) (x , id-hom (P (g a)) x)
+                  (is-initial-id-hom-is-segal (P (g a)) (second inner-P (g a)) x)))))
 
 #variable C : U
 #variable seg-C : is-segal C

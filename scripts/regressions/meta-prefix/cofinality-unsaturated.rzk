@@ -1,0 +1,16 @@
+#lang rzk-1
+
+#def Weak (K : U) : U := (S : U) → S → K → S
+
+#def comma (B : U) (b : B) : Weak B := \ S s _ → s
+#def along-map (X Y : U) (g : X → Y) (w : Weak Y) : Weak X :=
+  \ S s x → w S s (g x)
+
+#def test-weakness (X : U) (w : Weak X) (S : U) (s : S) (x : X) : S :=
+  w S s x
+
+#def base (B : U) (b : B) (S : U) (s : S) : S :=
+  let weak := comma B b in test-weakness B weak S s b
+
+#def fiber (X Y : U) (g : X → Y) (w : Weak Y) (S : U) (s : S) (x : X) : S :=
+  let weak := along-map X Y g w in test-weakness X weak S s x

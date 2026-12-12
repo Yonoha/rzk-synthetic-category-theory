@@ -1,0 +1,9 @@
+#lang rzk-1
+
+#def simplex : (2 × 2 × 2) → TOPE := \ ((x , y) , z) → z ≤ y ∧ y ≤ x
+#def clipped : simplex → TOPE := \ ((x , y) , z) → z ≡ 0₂ ∨ x ≡ y ∨ x ≡ 1₂
+#def sections (I : CUBE) (face : I → TOPE) (A : U) : U := face → A
+
+-- The bottom-face equation holds here, but y ≤ x fails.
+#def outside (A : U) (f : sections (2 × 2 × 2) clipped A) : A
+  := f ((0₂ , 1₂) , 0₂)

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "faces.rzk",
+    "exit": 0,
+    "diagnostics": [
+      {"code": "TopeFamilyDomainWarning", "line": 8},
+      {"code": "TopeFamilyDomainWarning", "line": 11},
+      {"code": "TopeFamilyDomainWarning", "line": 16},
+      {"code": "TopeFamilyDomainWarning", "line": 17}
+    ]
+  },
+  {
+    "file": "horn-one-outside.rzk",
+    "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorTopeNotSatisfied", "line": 9, "contains": "clipped ((0₂, 1₂), 0₂)"},
+      {"code": "TopeFamilyDomainWarning", "line": 4}
+    ]
+  },
+  {
+    "file": "horn-two-outside.rzk",
+    "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorTopeNotSatisfied", "line": 9, "contains": "clipped ((0₂, 1₂), 0₂)"},
+      {"code": "TopeFamilyDomainWarning", "line": 4}
+    ]
+  },
+  {
+    "file": "left-leg-outside.rzk",
+    "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorTopeNotSatisfied", "line": 10, "contains": "clipped (1₂, 1₂)"},
+      {"code": "TopeFamilyDomainWarning", "line": 5}
+    ]
+  },
+  {
+    "file": "right-leg-outside.rzk",
+    "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorTopeNotSatisfied", "line": 10, "contains": "clipped (0₂, 0₂)"},
+      {"code": "TopeFamilyDomainWarning", "line": 5}
+    ]
+  },
+  {
+    "file": "right-leg-wrong-end.rzk",
+    "exit": 1,
+    "diagnostics": [
+      {"code": "TypeErrorTopeNotSatisfied", "line": 10, "contains": "clipped (1₂, 1₂)"},
+      {"code": "TopeFamilyDomainWarning", "line": 5}
+    ]
+  }
+]
