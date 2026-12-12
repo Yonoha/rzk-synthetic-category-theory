@@ -6,6 +6,8 @@ Here we give the internal criterion for Rezk types. Full faithfulness says that
 each actual map on arrows is an equivalence. For each target object we ask
 for an object of the source and an isomorphism from its image. We prove that
 this type of witnesses is a proposition under full faithfulness.
+The criterion takes extension extensionality (`ExtExt`) as its only
+additional axiom parameter. It uses no truncation axiom.
 
 This is a synthetic counterpart to the
 [enriched criterion](https://github.com/higher-category-formalization/lean-formalizations/pull/545).
